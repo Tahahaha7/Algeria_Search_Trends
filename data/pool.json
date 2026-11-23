@@ -538,5 +538,197 @@
    }
   ],
   "checked": {}
+ },
+ "music": {
+  "entries": [
+   {
+    "seed": "Soolking",
+    "name": "Soolking",
+    "keyword": "/g/11fj327wrx",
+    "kind": "Algerian singer and rapper"
+   },
+   {
+    "seed": "L'Algérino",
+    "name": "L'Algérino",
+    "keyword": "/m/04gvf3y",
+    "kind": "pinned"
+   },
+   {
+    "seed": "Cheb Khaled",
+    "name": "Khaled",
+    "keyword": "/m/050f73",
+    "kind": "Musician"
+   },
+   {
+    "seed": "Cheb Mami",
+    "name": "Cheb Mami",
+    "keyword": "/m/03f5kpn",
+    "kind": "Algerian singer and songwriter"
+   },
+   {
+    "seed": "Cheb Bilal",
+    "name": "Cheb Bilal",
+    "keyword": "/m/04cqlpx",
+    "kind": "Algerian singer"
+   },
+   {
+    "seed": "Cheb Hasni",
+    "name": "Cheb Hasni",
+    "keyword": "/m/01nlm1y",
+    "kind": "Algerian singer"
+   },
+   {
+    "seed": "Kader Japonais",
+    "name": "Kader Japonais",
+    "keyword": "/m/0dmq4nf",
+    "kind": "Algerian singer"
+   },
+   {
+    "seed": "Cheb Bello",
+    "name": "Cheb Bello",
+    "keyword": "/g/11c45jt351",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Bilal Sghir",
+    "name": "Bilal Sghir",
+    "keyword": "/g/11b7_txknb",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Faycel Sghir",
+    "name": "Faycel Sghir",
+    "keyword": "/g/11fxx4747y",
+    "kind": "Singer"
+   },
+   {
+    "seed": "Didine Canon 16",
+    "name": "Didine Canon 16",
+    "keyword": "/g/11f5mkvyd4",
+    "kind": "Algerian rapper"
+   },
+   {
+    "seed": "Mouh Milano",
+    "name": "Moh Milano",
+    "keyword": "/g/11by_mbydr",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Djalil Palermo",
+    "name": "Djalil Palermo",
+    "keyword": "/g/11f54x3smh",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Trap King",
+    "name": "Trap king",
+    "keyword": "/g/11cn0vy73g",
+    "kind": "Rapper"
+   },
+   {
+    "seed": "Flenn",
+    "name": "Flenn",
+    "keyword": "/g/11dd_lnt4f",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Phobia Isaac",
+    "name": "PHOBIA ISAAC",
+    "keyword": "/g/11f3wbv41w",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Raja Meziane",
+    "name": "Raja Meziane",
+    "keyword": "/g/11h6087ldc",
+    "kind": "Algerian singer and songwriter"
+   },
+   {
+    "seed": "DJ Snake",
+    "name": "Major Lazer",
+    "keyword": "/m/05zn5hk",
+    "kind": "Musical group"
+   },
+   {
+    "seed": "Rim'K",
+    "name": "Rim'K",
+    "keyword": "/m/01wdrrj",
+    "kind": "French rapper"
+   },
+   {
+    "seed": "Lounès Matoub",
+    "name": "Lounès Matoub",
+    "keyword": "/m/01vhgkk",
+    "kind": "Algerian singer and poet"
+   },
+   {
+    "seed": "Warda Al-Jazairia",
+    "name": "Warda Al-Jazairia",
+    "keyword": "/m/01r5yyz",
+    "kind": "Algerian singer"
+   },
+   {
+    "seed": "Zaho",
+    "name": "Zaho",
+    "keyword": "/m/01wn1lf",
+    "kind": "Algerian-Canadian singer"
+   },
+   {
+    "name": "Shakira",
+    "keyword": "/m/01wj18h",
+    "kind": "Colombian singer-songwriter and dancer",
+    "discovered": "2026-11-23"
+   },
+   {
+    "name": "Mohamed Benchenet",
+    "keyword": "/g/11bt_2skhz",
+    "kind": "Singer",
+    "discovered": "2026-11-23"
+   },
+   {
+    "name": "Lulu",
+    "keyword": "/m/016jcm",
+    "kind": "Singer",
+    "discovered": "2026-11-23"
+   },
+   {
+    "seed": "TIF",
+    "name": "TIF",
+    "keyword": null,
+    "kind": "not found",
+    "checked": "2026-11-23",
+    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|None"
+   },
+   {
+    "seed": "Idir",
+    "name": "Idir",
+    "keyword": null,
+    "kind": "not found",
+    "checked": "2026-11-23",
+    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|None"
+   }
+  ],
+  "checked": {
+   "اغاني راي 2026": null,
+   "اغاني 2026": null,
+   "راي جديد 2026": null,
+   "top songs": null,
+   "shakira": {
+    "name": "Shakira",
+    "keyword": "/m/01wj18h",
+    "kind": "Colombian singer-songwriter and dancer"
+   },
+   "محمد بن شنات": {
+    "name": "Mohamed Benchenet",
+    "keyword": "/g/11bt_2skhz",
+    "kind": "Singer"
+   },
+   "يوسف": null,
+   "لولو": {
+    "name": "Lulu",
+    "keyword": "/m/016jcm",
+    "kind": "Singer"
+   }
+  }
  }
 }
