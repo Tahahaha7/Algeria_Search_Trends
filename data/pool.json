@@ -270,5 +270,108 @@
    "مسلسلات رمضان 2026": null,
    "المهاجر الحلقة 6": null
   }
+ },
+ "sweets": {
+  "entries": [
+   {
+    "seed": "Baklava",
+    "name": "Baklava",
+    "keyword": "/m/0g07j",
+    "kind": "pinned"
+   },
+   {
+    "seed": "Zlabia",
+    "name": "Jalebi",
+    "keyword": "/m/04nyjg",
+    "kind": "pinned"
+   },
+   {
+    "seed": "Makroud",
+    "name": "Makroudh",
+    "keyword": "/m/03h5s8n",
+    "kind": "Food"
+   },
+   {
+    "seed": "Griwech",
+    "name": "Griwech",
+    "keyword": "/g/121fwswt",
+    "kind": "Food"
+   },
+   {
+    "seed": "Kalb el louz",
+    "name": "Qalb El Louz",
+    "keyword": "/g/1211pq_9",
+    "kind": "Food"
+   },
+   {
+    "seed": "Tcharek",
+    "name": "Gazelle ankles",
+    "keyword": "/g/1hl3h99v2",
+    "kind": "Food"
+   },
+   {
+    "seed": "Dziriat",
+    "name": "Dziriat",
+    "keyword": "Dziriat",
+    "kind": "search term"
+   },
+   {
+    "seed": "Mchewek",
+    "name": "Mchewek",
+    "keyword": "/g/120t9sx2",
+    "kind": "Food"
+   },
+   {
+    "seed": "Ghribia",
+    "name": "Ghribia",
+    "keyword": "Ghribia",
+    "kind": "search term"
+   },
+   {
+    "seed": "Arayech",
+    "name": "Arayech",
+    "keyword": "Arayech",
+    "kind": "search term"
+   },
+   {
+    "seed": "Bniouen",
+    "name": "Bniouen",
+    "keyword": "Bniouen",
+    "kind": "search term"
+   },
+   {
+    "seed": "Mkhabez",
+    "name": "Mkhabez",
+    "keyword": "Mkhabez",
+    "kind": "search term"
+   },
+   {
+    "seed": "Basbousa",
+    "name": "Basbousa",
+    "keyword": "/m/03qj7cp",
+    "kind": "Cake"
+   },
+   {
+    "seed": "Kunafa",
+    "name": "Knafeh",
+    "keyword": "/m/08l55l",
+    "kind": "Food"
+   },
+   {
+    "seed": "Qatayef",
+    "name": "Qatayef",
+    "keyword": "/m/03hjt1s",
+    "kind": "Food"
+   }
+  ],
+  "checked": {
+   "elote near me": null,
+   "حلويات العيد 2026": null,
+   "quenq com": null,
+   "pulao near me": null,
+   "best vegan cheese": null,
+   "banana prompts": null,
+   "banana": null
+  }
  }
 }
