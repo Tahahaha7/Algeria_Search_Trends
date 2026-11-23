@@ -373,5 +373,170 @@
    "banana prompts": null,
    "banana": null
   }
+ },
+ "football": {
+  "entries": [
+   {
+    "seed": "Riyad Mahrez",
+    "name": "Riyad Mahrez",
+    "keyword": "/m/0_1k32v",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Lionel Messi",
+    "name": "Lionel Messi",
+    "keyword": "/m/06qjgc",
+    "kind": "Argentine soccer player"
+   },
+   {
+    "seed": "Cristiano Ronaldo",
+    "name": "Cristiano Ronaldo",
+    "keyword": "/m/02xt6q",
+    "kind": "Portuguese soccer player"
+   },
+   {
+    "seed": "Kylian Mbappé",
+    "name": "Kylian Mbappé",
+    "keyword": "/g/11bx55_6wp",
+    "kind": "French soccer player"
+   },
+   {
+    "seed": "Erling Haaland",
+    "name": "Erling Haaland",
+    "keyword": "/g/11c6y_yl51",
+    "kind": "Norwegian soccer player"
+   },
+   {
+    "seed": "Lamine Yamal",
+    "name": "Lamine Yamal",
+    "keyword": "/g/11s7l7bjz_",
+    "kind": "Spanish soccer player"
+   },
+   {
+    "seed": "Vinícius Júnior",
+    "name": "Vinícius Júnior",
+    "keyword": "/g/11ddzx0882",
+    "kind": "Brazilian soccer player"
+   },
+   {
+    "seed": "Mohamed Salah",
+    "name": "Mohamed Salah",
+    "keyword": "/m/0j3r_bk",
+    "kind": "Egyptian soccer player"
+   },
+   {
+    "seed": "Neymar",
+    "name": "Neymar",
+    "keyword": "/m/03m5111",
+    "kind": "Brazilian soccer player"
+   },
+   {
+    "seed": "Jude Bellingham",
+    "name": "Jude Bellingham",
+    "keyword": "/g/11fmst6bq8",
+    "kind": "English soccer player"
+   },
+   {
+    "seed": "Mohamed Amoura",
+    "name": "Mohamed Amoura",
+    "keyword": "/g/11j8hz43bj",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Ismaël Bennacer",
+    "name": "Ismaël Bennacer",
+    "keyword": "/g/11b88tzbr3",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Rayan Aït-Nouri",
+    "name": "Rayan Aït-Nouri",
+    "keyword": "/g/11f54kjhdh",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Baghdad Bounedjah",
+    "name": "Baghdad Bounedjah",
+    "keyword": "/m/0h7nsfq",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Amine Gouiri",
+    "name": "Amine Gouiri",
+    "keyword": "/g/11f15lf8ff",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Farès Chaïbi",
+    "name": "Farès Chaïbi",
+    "keyword": "/g/11l4lv3n37",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Youcef Belaïli",
+    "name": "Youcef Belaïli",
+    "keyword": "/m/0g57zzh",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Islam Slimani",
+    "name": "Islam Slimani",
+    "keyword": "/m/0gh6hy_",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Aïssa Mandi",
+    "name": "Aïssa Mandi",
+    "keyword": "/m/0h3t5xk",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Ramy Bensebaini",
+    "name": "Ramy Bensebaini",
+    "keyword": "/m/0115cl5c",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Houssem Aouar",
+    "name": "Houssem Aouar",
+    "keyword": "/g/11dxb109hd",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Saïd Benrahma",
+    "name": "Saïd Benrahma",
+    "keyword": "/m/0y69d4c",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Anis Hadj Moussa",
+    "name": "Anis Hadj Moussa",
+    "keyword": "/g/11rss2rcnq",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Ibrahim Maza",
+    "name": "Ibrahim Maza",
+    "keyword": "/g/11q93xb_y2",
+    "kind": "Soccer player"
+   }
+  ]
+ },
+ "bac": {
+  "entries": [
+   {
+    "seed": "Baccalauréat",
+    "name": "Baccalauréat",
+    "keyword": "/m/01tc8y",
+    "kind": "pinned"
+   },
+   {
+    "seed": "Équipe nationale",
+    "name": "Algeria national football team",
+    "keyword": "/m/03_qj1",
+    "kind": "pinned"
+   }
+  ],
+  "checked": {}
  }
 }
