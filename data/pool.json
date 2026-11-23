@@ -168,5 +168,107 @@
    "kimi": null,
    "فيات باندا": null
   }
+ },
+ "tv": {
+  "entries": [
+   {
+    "seed": "Ennahar TV",
+    "name": "Ennahar TV",
+    "keyword": "/g/12mb3nyc_",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "Echorouk TV",
+    "name": "Echorouk TV",
+    "keyword": "/g/11cft_9wd",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "Echorouk News",
+    "name": "Echorouk News",
+    "keyword": "/g/1pznmhtf9",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "El Bilad TV",
+    "name": "El Bilad TV",
+    "keyword": "/g/11b6nwcvkk",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "Samira TV",
+    "name": "Samira TV",
+    "keyword": "/g/12nvpdy6s",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "El Heddaf TV",
+    "name": "El Heddaf TV",
+    "keyword": "/g/11bxfywdn0",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "El Hayat TV",
+    "name": "El Hayat TV",
+    "keyword": "/g/11ghsfl17m",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "El Djazairia One",
+    "name": "El Djazairia One",
+    "keyword": "/g/11cfv9cl4",
+    "kind": "Satellite television channel"
+   },
+   {
+    "seed": "Beur TV",
+    "name": "Beur TV",
+    "keyword": "/m/0j289ft",
+    "kind": "Television broadcaster"
+   },
+   {
+    "seed": "Canal Algérie",
+    "name": "TV2",
+    "keyword": "/g/120ph2v7",
+    "kind": "Algerian TV channel"
+   },
+   {
+    "seed": "beIN Sports",
+    "name": "beIN Sports",
+    "keyword": "/g/121m7kkf",
+    "kind": "Turkish TV channel"
+   },
+   {
+    "seed": "Al Jazeera",
+    "name": "Al Jazeera English",
+    "keyword": "/m/07rr1j",
+    "kind": "TV network"
+   },
+   {
+    "seed": "AL24 News",
+    "name": "AL24 News",
+    "keyword": null,
+    "kind": "not found",
+    "checked": "2026-11-23",
+    "rule": "\\b(tv|television|news|sports)\\b.*\\b(channel|network|station)\\b|\\bbroadcaster\\b|None"
+   },
+   {
+    "seed": "MBC",
+    "name": "MBC",
+    "keyword": null,
+    "kind": "not found",
+    "checked": "2026-11-23",
+    "rule": "\\b(tv|television|news|sports)\\b.*\\b(channel|network|station)\\b|\\bbroadcaster\\b|None"
+   }
+  ],
+  "checked": {
+   "المهاجر": null,
+   "المهاجر الحلقة 1": null,
+   "مسلسل المهاجر": null,
+   "المهاجر الحلقة 2": null,
+   "مسلسل الكية": null,
+   "المهاجر الحلقة 4": null,
+   "مسلسلات رمضان 2026": null,
+   "المهاجر الحلقة 6": null
+  }
  }
 }
