@@ -204,6 +204,17 @@ h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 700
 .rise li span:first-child { overflow-wrap: anywhere; }
 .rise li small { color: var(--color-text-secondary); }
 .rise li span:last-child { flex: none; color: var(--color-text-success); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* ---------- Province map ---------- */
+.map { display: grid; gap: 1rem 1.5rem; align-items: center; }
+@media (min-width: 560px) { .map { grid-template-columns: minmax(0, 1fr) auto; } }
+.map svg { display: block; width: 100%; max-width: 30rem; height: auto; margin-inline: auto; touch-action: pan-y; }
+.map__area { fill: var(--c, var(--color-track)); stroke: var(--color-background-surface); stroke-width: 0.75; stroke-linejoin: round; }
+.map__area:hover, .map__area.is-on { stroke: var(--color-text-primary); stroke-width: 1.5; }
+.map__key { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.map__key li { display: flex; align-items: center; gap: 0.55rem; }
+.map__key b { font-weight: 600; }
+.map__key small { color: var(--color-text-secondary); font-size: 0.875rem; }
+.map__credit { margin: 0.4rem 0 0; color: var(--color-text-secondary); font-size: 0.75rem; }
 </style>
 </head>
 
