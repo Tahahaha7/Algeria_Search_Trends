@@ -541,5 +541,82 @@ TrendsPage.parts.push(function (section, box) {
   card.appendChild(wrap);
 });
 </script>
+<script>
+/* Map: each province coloured by the name it searches for the most. */
+TrendsPage.parts.push(function (section, box, extras) {
+  var rows = section.provinces, outlines = extras && extras.map;
+  if (!rows || !rows.length) return;
+  var T = TrendsPage, NS = 'http://www.w3.org/2000/svg';
+  var leader = {}, byCode = {}, counts = section.top.map(function () { return 0; });
+  rows.forEach(function (row) {
+    var best = Math.max.apply(null, row.values);
+    byCode[row.code] = row;
+    leader[row.code] = best > 0 ? row.values.indexOf(best) : -1;
+    if (best > 0) counts[leader[row.code]] += 1;
+  });
+
+  var card = T.card(box, 'map', 'Where each one leads', 'The most searched of these in each province, past 12 months.');
+  var wrap = T.el('div', 'map'), key = T.el('ul', 'map__key'), read = T.el('p', 'read');
+  var idle = outlines ? 'Point at a province to read its numbers.' : '';
+  box.classList.add('live--map');
+  section.top.forEach(function (item, i) {
+    var row = T.el('li');
+    row.style.setProperty('--c', T.colour(i));
+    row.appendChild(T.el('span', 'key'));
+    row.appendChild(T.el('b', '', item.name));
+    row.appendChild(T.el('small', '', counts[i] + (counts[i] === 1 ? ' province' : ' provinces')));
+    key.appendChild(row);
+  });
+
+  function show(code) {
+    var row = byCode[code];
+    read.textContent = '';
+    if (!row) return;
+    read.appendChild(T.el('b', '', row.name));
+    section.top.forEach(function (item, i) {
+      var part = T.el('span');
+      part.style.setProperty('--c', T.colour(i));
+      part.appendChild(T.el('span', 'key'));
+      part.appendChild(document.createTextNode(item.name + ' ' + row.values[i] + '%'));
+      read.appendChild(part);
+    });
+  }
+
+  if (outlines) {
+    var svg = document.createElementNS(NS, 'svg'), on = null;
+    svg.setAttribute('viewBox', '0 0 ' + outlines.width + ' ' + outlines.height);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Map of Algeria’s provinces, each coloured by its most searched name. ' +
+      section.top.map(function (item, i) { return item.name + ': ' + counts[i]; }).join(', ') + '.');
+    outlines.provinces.forEach(function (area) {
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', area.d);
+      path.setAttribute('class', 'map__area');
+      path.setAttribute('fill-rule', 'evenodd');
+      if (leader[area.code] >= 0) path.style.setProperty('--c', T.colour(leader[area.code]));
+      function pick() {
+        if (on) on.classList.remove('is-on');
+        on = path;
+        path.classList.add('is-on');
+        show(area.code);
+      }
+      path.addEventListener('pointerenter', pick);
+      path.addEventListener('pointerdown', pick);
+      svg.appendChild(path);
+    });
+    svg.addEventListener('pointerleave', function () {
+      if (on) on.classList.remove('is-on');
+      on = null;
+      read.textContent = idle;
+    });
+    wrap.appendChild(svg);
+  }
+  wrap.appendChild(key);
+  card.appendChild(wrap);
+  read.textContent = idle;
+  card.appendChild(read);
+  if (outlines && outlines.credit) card.appendChild(T.el('p', 'map__credit', outlines.credit + '.'));
+});
+</script>
 </body>
 </html>
