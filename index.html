@@ -670,5 +670,39 @@ TrendsPage.parts.push(function (section, box) {
 });
 </script>
 
+<script>
+/* Rising: the names gaining the most, and Google's own rising searches on the subject. */
+TrendsPage.parts.push(function (section, box) {
+  var T = TrendsPage, climbing = section.rising || [], searches = section.breakout || [];
+  if (!climbing.length && !searches.length) return;
+  var wrap = T.el('div', 'rise');
+  function column(title, hint, items) {
+    if (!items.length) return;
+    var col = T.el('div'), list = T.el('ul');
+    T.heading(col, title, hint);
+    items.forEach(function (item) {
+      var row = T.el('li'), what = T.el('span', '', item.text);
+      what.setAttribute('dir', 'auto');
+      if (item.note) {
+        what.appendChild(document.createTextNode(' '));
+        what.appendChild(T.el('small', '', '(' + item.note + ')'));
+      }
+      row.appendChild(what);
+      row.appendChild(T.el('span', '', item.change));
+      list.appendChild(row);
+    });
+    col.appendChild(list);
+    wrap.appendChild(col);
+  }
+  column('Climbing', 'Last 3 months against the 3 before.', climbing.map(function (r) {
+    return { text: r.name, change: '+' + Math.round(100 * r.growth) + '%' };
+  }));
+  column('Rising searches on Google', 'What people are typing, past 12 months.', searches.map(function (s) {
+    var same = s.name && s.name.toLowerCase() === s.query.toLowerCase();
+    return { text: s.query, note: s.name && !same ? s.name : '', change: s.change };
+  }));
+  box.appendChild(wrap);
+});
+</script>
 </body>
 </html>
