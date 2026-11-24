@@ -630,5 +630,45 @@ TrendsPage.parts.push(function (section, box) {
 });
 </script>
 
+<script>
+/* Provinces: which of the charted names each province searches for the most. */
+TrendsPage.parts.push(function (section, box) {
+  var rows = section.provinces;
+  if (!rows || !rows.length) return;
+  var T = TrendsPage, groups = section.top.map(function () { return []; }), blank = [];
+  rows.forEach(function (row) {
+    var best = Math.max.apply(null, row.values);
+    if (best > 0) groups[row.values.indexOf(best)].push(row.name);
+    else blank.push(row.name);
+  });
+
+  var wrap = T.el('div', 'lead'), strip = T.el('div', 'lead__strip'), list = T.el('dl');
+  T.heading(wrap, 'Where each one leads', 'The most searched of these in each province, past 12 months.');
+  strip.setAttribute('aria-hidden', 'true');
+  function entry(label, names, colour) {
+    var term = T.el('dt');
+    if (colour) {
+      var part = T.el('i');
+      part.style.setProperty('--c', colour);
+      part.style.setProperty('--n', names.length);
+      strip.appendChild(part);
+      term.style.setProperty('--c', colour);
+      term.appendChild(T.el('span', 'key'));
+    }
+    term.appendChild(T.el('span', '', label));
+    term.appendChild(T.el('small', '', names.length + ' of ' + rows.length + ' provinces'));
+    list.appendChild(term);
+    list.appendChild(T.el('dd', '', names.sort(function (a, b) { return a.localeCompare(b); }).join(', ')));
+  }
+  groups.forEach(function (names, i) {
+    if (names.length) entry(section.top[i].name, names, T.colour(i));
+  });
+  if (blank.length) entry('Not enough searches to say', blank, null);
+  wrap.appendChild(strip);
+  wrap.appendChild(list);
+  box.appendChild(wrap);
+});
+</script>
+
 </body>
 </html>
