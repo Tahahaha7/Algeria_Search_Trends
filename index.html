@@ -174,6 +174,36 @@ h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 700
 .foot { margin-top: clamp(3rem, 7vw, 5rem); padding-block: 1.75rem 3rem; border-top: 1px solid var(--color-border); background: var(--color-background-surface); }
 .foot h2 { font-size: 1.125rem; margin-bottom: 0.25rem; }
 .foot p { margin: 0; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+/* ---------- Ranking, timeline, rising lists ---------- */
+.key { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 3px; background: var(--c); }
+.rank { display: grid; gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+.rank li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.3rem 0.75rem; }
+.rank__name { display: flex; align-items: center; gap: 0.55rem; min-width: 0; font-weight: 600; }
+.rank__name span:last-child { overflow-wrap: anywhere; }
+.rank__value { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.rank__bar { grid-column: 1 / -1; height: 0.5rem; border-radius: 99px; overflow: hidden; background: var(--color-background-muted); }
+.rank__bar i { display: block; width: var(--w); height: 100%; border-radius: 99px; background: var(--c); }
+
+.plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.plot__grid { stroke: var(--color-border-emphasized); stroke-width: 1; }
+.plot__tick { fill: var(--color-text-secondary); font: 400 0.75rem var(--font-family-body); }
+.plot__line { fill: none; stroke: var(--c); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.plot__guide { stroke: var(--color-text-secondary); stroke-width: 1; stroke-dasharray: 3 3; }
+.plot__dot { fill: var(--c); stroke: var(--color-background-surface); stroke-width: 1.5; }
+.read {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 1rem;
+  min-height: 1.5em; margin: 0.6rem 0 0;
+  color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.5; font-variant-numeric: tabular-nums;
+}
+.read span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.read b { color: var(--color-text-primary); font-weight: 600; }
+
+.rise { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.rise ul { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.4; }
+.rise li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--color-border); }
+.rise li span:first-child { overflow-wrap: anywhere; }
+.rise li small { color: var(--color-text-secondary); }
+.rise li span:last-child { flex: none; color: var(--color-text-success); font-weight: 600; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 
