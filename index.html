@@ -206,6 +206,64 @@ h2 {
 }
 .foot h2 { font-size: 1.375rem; margin-bottom: 0.4rem; }
 .foot p { margin: 0; font: 400 1rem/1.6 var(--display); overflow-wrap: anywhere; }
+/* ---------- Live data: ranking, timeline, provinces, rising ---------- */
+:root { --s1: #006233; --s2: #D21034; --s3: #B7791F; --s4: #2563A8; --s5: #7B4BB3; }   /* chart colours, in rank order */
+@media (prefers-color-scheme: dark) {
+  :root { --s1: #5ED19A; --s2: #FF7A8A; --s3: #F2C14E; --s4: #7FB2F0; --s5: #C4A1F5; }
+}
+.live { display: grid; gap: 2rem; margin-top: 1.75rem; }
+.live__empty { margin: 0; color: var(--ink-soft); font: 400 0.9375rem/1.5 var(--display); }
+.live h3 { margin: 0 0 0.2rem; font: 700 1.125rem/1.3 var(--display); letter-spacing: -0.01em; }
+.live__hint { margin: 0 0 0.9rem; color: var(--ink-soft); font: 400 0.875rem/1.5 var(--display); }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line); border-radius: 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+.key { flex: none; width: 1.1rem; height: 0.3rem; border-radius: 99px; background: var(--c); }
+
+.rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; font: 400 1rem/1.3 var(--display); }
+.rank li { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr 2.25rem; align-items: center; gap: 0.75rem; }
+.rank__name { display: flex; align-items: center; gap: 0.6rem; min-width: 0; font-weight: 600; }
+.rank__name span:last-child { overflow-wrap: anywhere; }
+.rank__bar { height: 0.55rem; border-radius: 99px; overflow: hidden; background: var(--line); }
+.rank__bar i { display: block; width: var(--w); height: 100%; border-radius: 99px; background: var(--c); }
+.rank__value { text-align: right; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .rank li { grid-template-columns: 1fr 2.25rem; }
+  .rank__name { grid-column: 1 / -1; }
+}
+
+.plot { margin-top: 1.5rem; }
+.plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.plot__grid { stroke: var(--line); stroke-width: 1; }
+.plot__tick { fill: var(--ink-soft); font: 400 0.75rem var(--display); }
+.plot__line { fill: none; stroke: var(--c); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.plot__guide { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+.plot__dot { fill: var(--c); stroke: var(--surface); stroke-width: 1.5; }
+.plot__read {
+  display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; align-items: center;
+  min-height: 1.5em; margin: 0.6rem 0 0;
+  color: var(--ink-soft); font: 400 0.875rem/1.5 var(--display); font-variant-numeric: tabular-nums;
+}
+.plot__read span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.plot__read b { color: var(--ink); font-weight: 600; }
+
+.lead__strip { display: flex; gap: 2px; height: 0.7rem; margin-bottom: 1rem; border-radius: 99px; overflow: hidden; }
+.lead__strip i { flex: var(--n) 0 0; background: var(--c); }
+.lead dl { display: grid; gap: 0.8rem; margin: 0; font: 400 0.9375rem/1.5 var(--display); }
+.lead dt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; font-weight: 600; }
+.lead dt small { color: var(--ink-soft); font-size: 0.875rem; font-weight: 400; }
+.lead dd { margin: 0.1rem 0 0 1.7rem; color: var(--ink-soft); font-size: 0.875rem; }
+
+.rise { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.rise ul { list-style: none; margin: 0; padding: 0; font: 400 0.9375rem/1.4 var(--display); }
+.rise li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--line); }
+.rise li span:first-child { overflow-wrap: anywhere; }
+.rise li small { color: var(--ink-soft); }
+.rise li span:last-child { flex: none; color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.stamp { margin: 0; color: var(--ink-soft); font: 400 0.8125rem/1.5 var(--display); }
 </style>
 </head>
 
