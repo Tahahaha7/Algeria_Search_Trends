@@ -365,8 +365,6 @@ def measure(trends, entries, prop):
     for group in groups:
         _, series, names = trends.timeline(keys(group), prop)
         for e, s, name in zip(group, series, names):
-            if name and e["kind"] == "pinned":
-                e["name"] = name
             last, before = mean(s[-13:]), mean(s[-26:-13])
             if before >= 2:                       # enough signal to call a trend
                 e["growth"] = round((last - before) / before, 2)
@@ -404,6 +402,11 @@ def rank(trends, pool, prop):
     return ranked + remaining
 
 
+def label(entry):
+    """The name to show: the seed as written above, or Google's title for a name it found itself."""
+    return entry.get("seed") or entry["name"]
+
+
 def refresh(trends, cfg, saved, log, remember):
     prop = cfg["property"]
     checked = dict(saved.get("checked") or {})
@@ -421,9 +424,6 @@ def refresh(trends, cfg, saved, log, remember):
 
     # One request with the top names together, so the chart is on a single scale.
     times, series, names = trends.timeline([e["keyword"] for e in top], prop)
-    for e, name in zip(top, names):
-        if name and e["kind"] == "pinned":
-            e["name"] = name
     order = list(range(len(top)))
     if not cfg.get("fixed"):
         order.sort(key=lambda i: mean(series[i][-52:]), reverse=True)
@@ -433,7 +433,7 @@ def refresh(trends, cfg, saved, log, remember):
     section = {
         "title": cfg["title"],
         "source": "YouTube search" if prop == "youtube" else "Web search",
-        "top": [{"name": e["name"], "kind": e["kind"],
+        "top": [{"name": label(e), "kind": e["kind"],
                  "share": round(100 * mean(s[-52:]) / best)} for e, s in zip(top, series)],
         "timeline": {"weeks": times, "series": series},
         "skipped": skipped,
@@ -447,7 +447,7 @@ def refresh(trends, cfg, saved, log, remember):
 
     climbers = sorted((e for e in ranked if e.get("growth") and e["growth"] >= 0.25),
                       key=lambda e: e["growth"], reverse=True)
-    section["rising"] = [{"name": e["name"], "growth": e["growth"]} for e in climbers[:TOP_N]]
+    section["rising"] = [{"name": label(e), "growth": e["growth"]} for e in climbers[:TOP_N]]
 
     # Google's own rising searches in this category. Keep the ones about a name
     # in the pool; look a few short ones up, and if Google's first reading of a
