@@ -60,9 +60,10 @@ SECTIONS = {
         "property": "youtube",
         "category": 36,            # "TV & Video"
         "kinds": r"\b(tv|television|news|sports)\b.*\b(channel|network|station)\b|\bbroadcaster\b",
+        # a [label, text] pair is searched as plain words (or a fixed topic id) instead of being looked up
         "seeds": ["Ennahar TV", "Echorouk TV", "Echorouk News", "El Bilad TV", "Samira TV",
                   "El Heddaf TV", "El Hayat TV", "El Djazairia One", "Beur TV", "Canal Algérie",
-                  "AL24 News", "beIN Sports", "Al Jazeera", "MBC"],
+                  ["AL24 News", "al24 news"], ["beIN Sports", "bein sports"]],
     },
     "sweets": {
         "title": "Baklava vs. Zlabia",
@@ -72,9 +73,11 @@ SECTIONS = {
         "discover": r"dessert|pastr|sweet|confection|cookie|cake|biscuit",
         "plain_terms": True,       # sweets without a Google topic are searched as plain words
         "keep": ["Baklava", "Zlabia"],   # always on the chart; the most searched of the rest fill it up
+        # "a + b" counts searches for either spelling
         "seeds": [["Baklava", "/m/0g07j"], ["Zlabia", "/m/04nyjg"], "Makroud", "Griwech",
-                  "Kalb el louz", "Tcharek", "Dziriat", "Mchewek", "Ghribia", "Arayech",
-                  "Bniouen", "Mkhabez", "Basbousa", "Kunafa", "Qatayef"],
+                  "Kalb el louz", ["Tcharek", "tcharek + تشاراك"], ["Dziriat", "dziriat + دزيريات"],
+                  "Mchewek", ["Ghribia", "ghribia + غريبية"], ["Arayech", "arayech + عرايش"],
+                  ["Bniouen", "bniouen + بنيون"], "Mkhabez", "Basbousa", "Kunafa", "Qatayef"],
     },
     "football": {
         "title": "Football Players",
@@ -102,8 +105,9 @@ SECTIONS = {
         "seeds": ["Soolking", ["L'Algérino", "/m/04gvf3y"], "Cheb Khaled", "Cheb Mami", "Cheb Bilal",
                   "Cheb Hasni", "Kader Japonais", "Cheb Bello", "Bilal Sghir", "Faycel Sghir",
                   "Didine Canon 16", "Mouh Milano", "Djalil Palermo", "Trap King", "Flenn",
-                  "Phobia Isaac", "TIF", "Raja Meziane", "DJ Snake", "Rim'K", "Lounès Matoub",
+                  "Phobia Isaac", "TIF", "Raja Meziane", "Rim'K", "Lounès Matoub",
                   "Idir", "Warda Al-Jazairia", "Zaho"],
+        "aliases": {"TIF": "TIF rapper", "Idir": "Idir singer"},
     },
 }
 
