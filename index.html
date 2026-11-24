@@ -38,14 +38,6 @@
 
   --wrap: 66rem;
   --measure: 40rem;
-
-  /* Chart heights. Google's loader resizes each chart to fit when it can;
-     these are the floor, so a chart is never cropped if that fails. */
-  --h-timeseries: 430px;
-  --h-map: 560px;
-}
-@media (max-width: 720px) {
-  :root { --h-map: 720px; }  /* map and region list stack on narrow screens */
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -206,33 +198,6 @@ h2 {
   border-left: 3px solid var(--green);
 }
 
-/* ---------- Charts ---------- */
-.chart { margin: 1.75rem 0 2.25rem; }
-.chart[data-type="TIMESERIES"] { --h: var(--h-timeseries); }
-.chart[data-type="GEO_MAP"] { --h: var(--h-map); }
-.chart__frame {
-  min-height: var(--h);
-  background: #fff;                 /* Google's embed is always white */
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  overflow: hidden;
-}
-.chart__frame iframe {
-  display: block; width: 100%;
-  height: var(--h); min-height: var(--h);
-  border: 0;
-  box-shadow: none !important;      /* the loader adds its own shadow inline */
-  border-radius: 0 !important;
-}
-.chart figcaption {
-  display: flex; flex-wrap: wrap; justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  margin-top: 0.7rem; padding-inline: 0.25rem;
-  font: 400 0.875rem/1.5 var(--display);
-  color: var(--ink-soft);
-}
-.chart__link { font-weight: 600; white-space: nowrap; }
-
 /* ---------- Footer ---------- */
 .foot {
   margin-top: clamp(3.5rem, 8vw, 6rem);
@@ -282,9 +247,9 @@ h2 {
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
             <span class="search__q">Baccalauréat vs. Équipe nationale</span>
             <span class="search__src search__src--web">Web Search</span></a></li>
-          <li style="--i:5"><a href="#soolking-vs-lalgérino-youtube">
+          <li style="--i:5"><a href="#top-artists-youtube">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-            <span class="search__q">Soolking vs. L’Algérino</span>
+            <span class="search__q">Top Artists</span>
             <span class="search__src search__src--yt">YouTube</span></a></li>
         </ul>
       </nav>
@@ -336,9 +301,9 @@ h2 {
         <div class="chapter__head"><h2 id="h-intro">Introduction</h2></div>
         <div class="prose">
           <p>Every year, Google posts <a href="https://trends.google.com/trends/yis/2019/US/">Year in Search</a>, a recap of many countries’ most searched topics. Unfortunately, the reports don’t cover Algeria, so I decided to make a series of exciting searches that might challenge our prejudgments and maybe even inspire us. The data is compiled by Google and is publicly available through <a href="https://trends.google.com/">Google Trends API</a>.</p>
+          <p>Every section below is drawn from the latest data, so the names change as Algeria’s interests do.</p>
         </div>
-        <p class="note">The charts are live embeds from Google Trends and load as you scroll. If one stays blank, your browser is probably blocking Google’s embed. The link under each chart opens the same view on Google Trends.</p>
-        <noscript><p class="note">The charts need JavaScript to load.</p></noscript>
+        <noscript><p class="note">The numbers and charts need JavaScript to load.</p></noscript>
       </div>
       <figure class="doodle">
         <img src="https://www.google.com/logos/doodles/2015/algeria-national-day-2015-5633522815467520.2-hp2x.jpg"
@@ -355,19 +320,9 @@ h2 {
       <span class="chip chip--web">Web Search</span>
     </div>
     <div class="prose">
-      <p>The map highlights almost a perfect split between three regions of the country:</p>
-      <ul>
-        <li><strong>North East:</strong> the majority of provinces had <strong>Peugeot</strong> as the top searched car brand</li>
-        <li><strong>North West:</strong> the majority of provinces had <strong>Renault</strong> as the top searched car brand</li>
-        <li><strong>South:</strong> the majority of regions had <strong>Toyota</strong> as the top searched car brand</li>
-      </ul>
-      <p>I’m not sure about the divide between Peugeot and Renault in the North. Nevertheless, I suspect that the harsh environment in the South and maybe even the lack of reliable infrastructure led the Southern people to rely on Toyota.</p>
+      <p>The car brands Algeria searches for the most, where each one leads, and which ones are climbing.</p>
     </div>
-    <figure class="chart" data-type="GEO_MAP" data-time="2015-07-12 2020-07-11" data-property=""
-            data-keywords="/m/0h5wr7c|/m/07ywl|/m/0h5y1j0|/m/05b4c|/m/0f4v1">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="cars"></div>
   </section>
 
   <section class="chapter" id="algerian-tv-channels-youtube" aria-labelledby="h-tv">
@@ -376,21 +331,9 @@ h2 {
       <span class="chip chip--yt">YouTube</span>
     </div>
     <div class="prose">
-      <p>Algeria’s media outlets witnessed a massive growth in the past decade, and two of the prominent channels are Ennahar and Echorouk. In the past five years, Ennahar TV had a clear edge over Echorouk illustrated by the graph below. The annual spikes that appear around the beginning of the summer are due to the increase of viewership during Ramadhan’s holy month since both TV networks invest heavily in new programs and shows.</p>
+      <p>Algeria’s media outlets witnessed a massive growth in the past decade. The annual spikes are due to the increase of viewership during Ramadhan’s holy month, since TV networks invest heavily in new programs and shows. Below are the channels searched the most on YouTube, and the one each province prefers.</p>
     </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2015-07-12 2020-07-11" data-property=""
-            data-keywords="/g/12mb3nyc_|/g/11cft_9wd">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
-    <div class="prose">
-      <p>Samira TV is also popular in Algeria’s YouTube search; I also added BeIN Sports, given football’s popularity. Below is a geographical map representing the percentages that each province when it comes to searching TV channels videos on YouTube</p>
-    </div>
-    <figure class="chart" data-type="GEO_MAP" data-time="2017-06-11 2020-07-11" data-property="youtube"
-            data-keywords="/g/12mb3nyc_|/g/11cft_9wd|/g/12nvpdy6s|/m/0jkvk2z">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="tv"></div>
   </section>
 
   <section class="chapter" id="baklava-vs-zlabia-web-search" aria-labelledby="h-sweets">
@@ -399,13 +342,9 @@ h2 {
       <span class="chip chip--web">Web Search</span>
     </div>
     <div class="prose">
-      <p>My favorite visualization not only because it concerns food, but because this pattern appears to be a nationwide phenomenon. Zlabia (Also known as Jalebi) is a delicacy that Algerians enjoy during Ramadhan’s holy month. You can notice that the search for recipes starts at the beginning of the summer. Exactly after four weeks (days before Aid celebration), Baklava dominates the search to be three times are Zlabia. I was excited to see that this pattern appeared everywhere in Algeria, Zlabia comes first then Baklava takes over by the end of the month.</p>
+      <p>Zlabia (also known as Jalebi) and Baklava are delicacies that Algerians enjoy during Ramadhan’s holy month and Aid, and the search for recipes follows the calendar every year. The chart keeps the two side by side, joined by the other sweets Algeria searches for the most.</p>
     </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2015-07-12 2020-07-11" data-property=""
-            data-keywords="/m/0g07j|/m/04nyjg">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="sweets"></div>
   </section>
 
   <section class="chapter" id="football-players-youtube" aria-labelledby="h-football">
@@ -414,21 +353,9 @@ h2 {
       <span class="chip chip--yt">YouTube</span>
     </div>
     <div class="prose">
-      <p>I remember endless disputes about the two most famous football players, and I suspect that it might be the most polarizing topic among young people in Algeria. The data has spoken based on YouTube searches for the past <strong>10 years</strong>, it looks like CR7 was always the most viewed footballer on the platform.</p>
+      <p>I remember endless disputes about the most famous football players, and I suspect that it might be the most polarizing topic among young people in Algeria. Here are the players Algeria searches for the most on YouTube, local stars and global names alike, and the ones on the rise.</p>
     </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2010-06-11 2020-07-11" data-property="youtube"
-            data-keywords="/m/06qjgc|/m/02xt6q">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
-    <div class="prose">
-      <p>Riyad Mahrez stole the show after the phenomenal championship win with Leicester City back in the 2015/2016 Premier League season. For the past <strong>5 years</strong>, The vast majority of Algeria’s provinces have streamed more videos of Mahrez than of Messi or Cristiano (We do really love when a local star shines).</p>
-    </div>
-    <figure class="chart" data-type="GEO_MAP" data-time="2015-07-12 2020-07-11" data-property="youtube"
-            data-keywords="/m/06qjgc|/m/02xt6q|/m/0_1k32v">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="football"></div>
   </section>
 
   <section class="chapter" id="baccalauréat-vs-équipe-nationale" aria-labelledby="h-bac">
@@ -437,28 +364,20 @@ h2 {
       <span class="chip chip--web">Web Search</span>
     </div>
     <div class="prose">
-      <p>The stress of finding out about the Baccalaureate results breaks the internet in Algeria; the spikes are very noticeable every beginning of summer. However, the announcement of Baccalaureat results synchronized with Algeria’s national football team’s crowning as the champions of Africa. It was interesting to witness the overlap of the two events based on people’s search topics.</p>
+      <p>The stress of finding out about the Baccalaureate results breaks the internet in Algeria; the spikes are very noticeable every beginning of summer. The chart sets them against searches for the national football team.</p>
     </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2017-01-01 2020-07-11" data-property=""
-            data-keywords="/m/01tc8y|/m/03_qj1">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="bac"></div>
   </section>
 
-  <section class="chapter" id="soolking-vs-lalgérino-youtube" aria-labelledby="h-music">
+  <section class="chapter" id="top-artists-youtube" aria-labelledby="h-music">
     <div class="chapter__head">
-      <h2 id="h-music">Soolking vs. L’Algérino</h2>
+      <h2 id="h-music">Top Artists</h2>
       <span class="chip chip--yt">YouTube</span>
     </div>
     <div class="prose">
-      <p>Finally, I came across Algeria’s music scene to pick the most streamed artists in the last <strong>5 years</strong>. It seems that L’Algeriano was taken over by Soolking in a span of two years, making him the most searched artist on YouTube.</p>
+      <p>Algeria’s music scene by the numbers: the artists searched the most on YouTube, and the ones rising fastest.</p>
     </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2015-07-12 2020-07-11" data-property="youtube"
-            data-keywords="/m/04gvf3y|Soolking">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="music"></div>
   </section>
 
 </main>
@@ -468,127 +387,5 @@ h2 {
   <p>Visit: <a href="https://github.com/Tahahaha7">https://github.com/Tahahaha7</a></p>
 </footer>
 
-<script>
-/* Google Trends charts.
-   Each <figure class="chart"> describes one chart in its data- attributes:
-     data-type      TIMESERIES (line chart) or GEO_MAP (map by province)
-     data-time      "YYYY-MM-DD YYYY-MM-DD", or a rolling window such as "today 5-y"
-     data-property  "" for web search, "youtube" for YouTube search
-     data-keywords  Google Trends topic ids or plain terms, separated by |
-   To change or add a chart, edit those attributes. Nothing below needs touching. */
-(function () {
-  var LOADER  = 'https://ssl.gstatic.com/trends_nrtr/4116_RC01/embed_loader.js';
-  var EMBED   = 'https://trends.google.com:443/trends/embed/';
-  var EXPLORE = 'https://trends.google.com/trends/explore?';
-  var GEO     = 'DZ';
-
-  function read(fig) {
-    var d = fig.dataset;
-    return {
-      type: d.type,
-      time: d.time,
-      property: d.property || '',
-      keywords: d.keywords.split('|')
-    };
-  }
-
-  function request(c) {
-    return {
-      comparisonItem: c.keywords.map(function (k) {
-        return { keyword: k, geo: GEO, time: c.time };
-      }),
-      category: 0,
-      property: c.property
-    };
-  }
-
-  function exploreQuery(c) {
-    return 'date=' + encodeURIComponent(c.time) +
-           '&geo=' + GEO +
-           (c.property ? '&gprop=' + encodeURIComponent(c.property) : '') +
-           '&q=' + c.keywords.map(encodeURIComponent).join(',');
-  }
-
-  function monthYear(iso) {
-    return new Date(iso + 'T00:00:00Z')
-      .toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-  }
-
-  function caption(c) {
-    var what = c.type === 'GEO_MAP' ? 'Search interest by province' : 'Search interest over time';
-    var where = c.property === 'youtube' ? 'YouTube search' : 'Web search';
-    var range = /^(\d{4}-\d{2}-\d{2}) (\d{4}-\d{2}-\d{2})$/.exec(c.time);
-    var when = range ? ', ' + monthYear(range[1]) + ' to ' + monthYear(range[2]) : '';
-    return what + '. ' + where + when + '.';
-  }
-
-  var figures = Array.prototype.slice.call(document.querySelectorAll('.chart'));
-
-  figures.forEach(function (fig) {
-    var c = read(fig);
-    fig.querySelector('.chart__text').textContent = caption(c);
-    fig.querySelector('.chart__link').href = EXPLORE + exploreQuery(c);
-  });
-
-  /* Load Google's embed loader once. If it cannot be loaded, the charts are
-     embedded as plain iframes pointing at the same Google Trends view. */
-  var loader = new Promise(function (resolve) {
-    var s = document.createElement('script');
-    s.src = LOADER;
-    s.async = true;
-    s.onload = function () {
-      resolve(!!(window.trends && window.trends.embed && window.trends.embed.renderExploreWidgetTo));
-    };
-    s.onerror = function () { resolve(false); };
-    setTimeout(function () { resolve(false); }, 6000);
-    document.head.appendChild(s);
-  });
-
-  function plainIframe(frame, c) {
-    var iframe = document.createElement('iframe');
-    iframe.src = EMBED + 'explore/' + c.type +
-      '?req=' + encodeURIComponent(JSON.stringify(request(c))) +
-      '&tz=' + new Date().getTimezoneOffset() +
-      '&eq=' + encodeURIComponent(exploreQuery(c));
-    frame.appendChild(iframe);
-  }
-
-  function draw(fig, useLoader) {
-    var c = read(fig);
-    var frame = fig.querySelector('.chart__frame');
-    if (useLoader) {
-      try {
-        window.trends.embed.renderExploreWidgetTo(frame, c.type, request(c), {
-          exploreQuery: exploreQuery(c),
-          guestPath: EMBED
-        });
-      } catch (err) {
-        frame.textContent = '';
-        plainIframe(frame, c);
-      }
-    } else {
-      plainIframe(frame, c);
-    }
-    var iframe = frame.querySelector('iframe');
-    if (iframe) iframe.title = caption(c);
-  }
-
-  /* Charts load as they approach the viewport, rather than all at once. */
-  loader.then(function (useLoader) {
-    if (!('IntersectionObserver' in window)) {
-      figures.forEach(function (fig) { draw(fig, useLoader); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        io.unobserve(entry.target);
-        draw(entry.target, useLoader);
-      });
-    }, { rootMargin: '500px 0px' });
-    figures.forEach(function (fig) { io.observe(fig); });
-  });
-})();
-</script>
 </body>
 </html>
