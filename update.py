@@ -71,6 +71,7 @@ SECTIONS = {
         "kinds": r"dessert|pastr|sweet|confection|cookie|cake|biscuit|food|dish",
         "discover": r"dessert|pastr|sweet|confection|cookie|cake|biscuit",
         "plain_terms": True,       # sweets without a Google topic are searched as plain words
+        "keep": ["Baklava", "Zlabia"],   # always on the chart; the most searched of the rest fill it up
         "seeds": [["Baklava", "/m/0g07j"], ["Zlabia", "/m/04nyjg"], "Makroud", "Griwech",
                   "Kalb el louz", "Tcharek", "Dziriat", "Mchewek", "Ghribia", "Arayech",
                   "Bniouen", "Mkhabez", "Basbousa", "Kunafa", "Qatayef"],
@@ -420,13 +421,14 @@ def refresh(trends, cfg, saved, log, remember):
     if not cfg.get("fixed"):
         log("    ranking %d names, one request every %d seconds; this takes a few minutes" % (len(pool), PAUSE))
     ranked = pool if cfg.get("fixed") else rank(trends, pool, prop)
-    top = ranked[:TOP_N]
+    kept = [e for name in cfg.get("keep") or [] for e in ranked if e.get("seed") == name]
+    top = (kept + [e for e in ranked if e not in kept])[:TOP_N]
 
     # One request with the top names together, so the chart is on a single scale.
     times, series, names = trends.timeline([e["keyword"] for e in top], prop)
     order = list(range(len(top)))
     if not cfg.get("fixed"):
-        order.sort(key=lambda i: mean(series[i][-52:]), reverse=True)
+        order = order[:len(kept)] + sorted(order[len(kept):], key=lambda i: mean(series[i][-52:]), reverse=True)
     top, series = [top[i] for i in order], [series[i] for i in order]
     best = max([mean(s[-52:]) for s in series] + [1e-9])
 
