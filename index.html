@@ -521,5 +521,114 @@ TrendsPage.parts.push(function (section, box) {
 });
 </script>
 
+<script>
+/* Timeline: weekly search interest for the same names over five years. */
+TrendsPage.parts.push(function (section, box) {
+  var T = TrendsPage, weeks = section.timeline.weeks, series = section.timeline.series;
+  if (weeks.length < 2) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, cls, attrs) {
+    var node = document.createElementNS(NS, tag);
+    if (cls) node.setAttribute('class', cls);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    return node;
+  }
+  function weekOf(i) {
+    return new Date(weeks[i] * 1000)
+      .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  var wrap = T.el('div', 'plot'), holder = T.el('div'), read = T.el('p', 'plot__read');
+  var idle = 'Weekly search interest over five years. Point at the chart to read a week.';
+  read.textContent = idle;
+  wrap.appendChild(holder);
+  wrap.appendChild(read);
+  (box.querySelector('.panel') || box).appendChild(wrap);
+
+  function show(i) {
+    read.textContent = '';
+    read.appendChild(T.el('b', '', 'Week of ' + weekOf(i)));
+    series.forEach(function (values, k) {
+      var item = T.el('span');
+      item.style.setProperty('--c', T.colour(k));
+      item.appendChild(T.el('span', 'key'));
+      item.appendChild(document.createTextNode(section.top[k].name + ' ' + values[i]));
+      read.appendChild(item);
+    });
+  }
+
+  var drawnWidth = 0;
+  function render() {
+    var W = Math.max(280, Math.round(holder.clientWidth));
+    if (W === drawnWidth) return;
+    drawnWidth = W;
+    var H = W < 520 ? 230 : 320, m = { l: 30, r: 10, t: 10, b: 24 };
+    var last = weeks.length - 1;
+    function x(i) { return m.l + (W - m.l - m.r) * i / last; }
+    function y(v) { return m.t + (H - m.t - m.b) * (1 - v / 100); }
+
+    var svg = svgEl('svg', '', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img',
+      'aria-label': 'Line chart of weekly search interest over five years for ' +
+        section.top.map(function (t) { return t.name; }).join(', ') + '.' });
+
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      svg.appendChild(svgEl('line', 'plot__grid', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }));
+      var tick = svgEl('text', 'plot__tick', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' });
+      tick.textContent = v;
+      svg.appendChild(tick);
+    });
+    var year = null;
+    weeks.forEach(function (w, i) {
+      var yr = new Date(w * 1000).getUTCFullYear();
+      if (year !== null && yr !== year && x(i) < W - 28) {
+        var tick = svgEl('text', 'plot__tick', { x: x(i), y: H - 6, 'text-anchor': 'middle' });
+        tick.textContent = yr;
+        svg.appendChild(tick);
+      }
+      year = yr;
+    });
+    series.forEach(function (values, k) {
+      var d = values.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join('');
+      var line = svgEl('path', 'plot__line', { d: d });
+      line.style.setProperty('--c', T.colour(k));
+      svg.appendChild(line);
+    });
+
+    var guide = svgEl('line', 'plot__guide', { y1: m.t, y2: H - m.b, visibility: 'hidden' });
+    svg.appendChild(guide);
+    var dots = series.map(function (values, k) {
+      var dot = svgEl('circle', 'plot__dot', { r: 3.5, visibility: 'hidden' });
+      dot.style.setProperty('--c', T.colour(k));
+      svg.appendChild(dot);
+      return dot;
+    });
+    function point(event) {
+      var box = svg.getBoundingClientRect();
+      var px = (event.clientX - box.left) * W / box.width;
+      var i = Math.max(0, Math.min(last, Math.round((px - m.l) / (W - m.l - m.r) * last)));
+      guide.setAttribute('x1', x(i)); guide.setAttribute('x2', x(i)); guide.setAttribute('visibility', 'visible');
+      dots.forEach(function (dot, k) {
+        dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(series[k][i])); dot.setAttribute('visibility', 'visible');
+      });
+      show(i);
+    }
+    function leave() {
+      guide.setAttribute('visibility', 'hidden');
+      dots.forEach(function (dot) { dot.setAttribute('visibility', 'hidden'); });
+      read.textContent = idle;
+    }
+    svg.addEventListener('pointermove', point);
+    svg.addEventListener('pointerdown', point);
+    svg.addEventListener('pointerleave', leave);
+
+    holder.textContent = '';
+    holder.appendChild(svg);
+  }
+  render();
+  if ('ResizeObserver' in window) new ResizeObserver(render).observe(holder);
+  else window.addEventListener('resize', render);
+});
+</script>
+
 </body>
 </html>
