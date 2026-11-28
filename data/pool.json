@@ -232,32 +232,16 @@
     "kind": "Algerian TV channel"
    },
    {
-    "seed": "beIN Sports",
-    "name": "beIN Sports",
-    "keyword": "/g/121m7kkf",
-    "kind": "Turkish TV channel"
-   },
-   {
-    "seed": "Al Jazeera",
-    "name": "Al Jazeera English",
-    "keyword": "/m/07rr1j",
-    "kind": "TV network"
-   },
-   {
     "seed": "AL24 News",
     "name": "AL24 News",
-    "keyword": null,
-    "kind": "not found",
-    "checked": "2026-11-23",
-    "rule": "\\b(tv|television|news|sports)\\b.*\\b(channel|network|station)\\b|\\bbroadcaster\\b|None"
+    "keyword": "al24 news",
+    "kind": "pinned"
    },
    {
-    "seed": "MBC",
-    "name": "MBC",
-    "keyword": null,
-    "kind": "not found",
-    "checked": "2026-11-23",
-    "rule": "\\b(tv|television|news|sports)\\b.*\\b(channel|network|station)\\b|\\bbroadcaster\\b|None"
+    "seed": "beIN Sports",
+    "name": "beIN Sports",
+    "keyword": "bein sports",
+    "kind": "pinned"
    }
   ],
   "checked": {
@@ -268,7 +252,15 @@
    "مسلسل الكية": null,
    "المهاجر الحلقة 4": null,
    "مسلسلات رمضان 2026": null,
-   "المهاجر الحلقة 6": null
+   "المهاجر الحلقة 6": null,
+   "المهاجر الحلقة 5": null,
+   "المهاجر الحلقة 11": null,
+   "المهاجر الحلقة 12": null,
+   "المهاجر الحلقة 20": null,
+   "المهاجر الحلقة 13": null,
+   "المهاجر الحلقة 10": null,
+   "المهاجر الحلقة 9": null,
+   "المهاجر الحلقة 8": null
   }
  },
  "sweets": {
