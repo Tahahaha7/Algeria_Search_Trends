@@ -1,0 +1,74 @@
+name: Refresh the data
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"        # 06:00 UTC on the first day of every month
+  workflow_dispatch:            # and whenever you start it by hand
+
+permissions:
+  contents: write               # to commit the refreshed data
+  pages: write                  # to ask GitHub Pages to rebuild the site
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect the data from Google Trends
+        run: |
+          # Google slows the script down now and then. update.py keeps the day's answers,
+          # so each further attempt only asks for what is still missing.
+          for attempt in 1 2 3 4; do
+            python3 -u update.py | tee run.log
+            if grep -q "Failed: none\. Not reached: none\." run.log; then break; fi
+            if [ "$attempt" != 4 ]; then
+              echo "Some sections are still missing; trying again in 10 minutes."
+              sleep 600
+            fi
+          done
+
+      - name: Commit what was collected
+        id: commit
+        run: |
+          git config user.name "Tahahaha7"
+          git config user.email "43461443+Tahahaha7@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing new to commit."
+          else
+            git commit -q -m "Update data from Google Trends ($(date -u +'%B %Y'))"
+            git pull -q --rebase origin "$GITHUB_REF_NAME"
+            git push -q origin "HEAD:$GITHUB_REF_NAME"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Committed and pushed the new data."
+          fi
+
+      # A push made by a workflow does not rebuild a GitHub Pages site on its own, so ask for it.
+      - name: Ask GitHub Pages to rebuild the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null; then
+            echo "GitHub Pages is rebuilding the site."
+          else
+            echo "::warning::The data was committed, but GitHub Pages could not be asked to rebuild. The site will pick it up on the next push to the repository."
+          fi
+
+      - name: Report
+        run: |
+          tail -n 1 run.log
+          if grep -q "Failed: none\. Not reached: none\." run.log; then exit 0; fi
+          if [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
+            echo "::warning::Some sections could not be refreshed this time; the rest were updated."
+          else
+            echo "::error::Google did not answer; nothing was refreshed this time."
+            exit 1
+          fi
