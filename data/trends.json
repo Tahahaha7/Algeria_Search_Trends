@@ -9411,6 +9411,10 @@
    ],
    "breakout": [
     {
+     "query": "top songs",
+     "change": "+2,250%"
+    },
+    {
      "query": "shakira",
      "change": "+200%"
     },
@@ -9427,11 +9431,6 @@
      "query": "لولو",
      "change": "+110%",
      "name": "Lulu"
-    },
-    {
-     "query": "michael jackson",
-     "change": "+110%",
-     "name": "Michael Jackson"
     }
    ],
    "updated": "2026-11-28"
