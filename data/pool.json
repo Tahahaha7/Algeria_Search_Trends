@@ -166,7 +166,19 @@
    "جيمني": null,
    "kimi ai": null,
    "kimi": null,
-   "فيات باندا": null
+   "فيات باندا": null,
+   "webetu progress": null,
+   "jetta vs5": null,
+   "gemini": null,
+   "دراجة نارية": null,
+   "leverkusen": null,
+   "ليفان": null,
+   "3d tuning": null,
+   "جيلي": {
+    "name": "Geely",
+    "keyword": "/m/03l8z2",
+    "kind": "Automotive company"
+   }
   }
  },
  "tv": {
@@ -232,32 +244,16 @@
     "kind": "Algerian TV channel"
    },
    {
-    "seed": "beIN Sports",
-    "name": "beIN Sports",
-    "keyword": "/g/121m7kkf",
-    "kind": "Turkish TV channel"
-   },
-   {
-    "seed": "Al Jazeera",
-    "name": "Al Jazeera English",
-    "keyword": "/m/07rr1j",
-    "kind": "TV network"
-   },
-   {
     "seed": "AL24 News",
     "name": "AL24 News",
-    "keyword": null,
-    "kind": "not found",
-    "checked": "2026-11-23",
-    "rule": "\\b(tv|television|news|sports)\\b.*\\b(channel|network|station)\\b|\\bbroadcaster\\b|None"
+    "keyword": "al24 news",
+    "kind": "pinned"
    },
    {
-    "seed": "MBC",
-    "name": "MBC",
-    "keyword": null,
-    "kind": "not found",
-    "checked": "2026-11-23",
-    "rule": "\\b(tv|television|news|sports)\\b.*\\b(channel|network|station)\\b|\\bbroadcaster\\b|None"
+    "seed": "beIN Sports",
+    "name": "beIN Sports",
+    "keyword": "bein sports",
+    "kind": "pinned"
    }
   ],
   "checked": {
@@ -268,7 +264,15 @@
    "مسلسل الكية": null,
    "المهاجر الحلقة 4": null,
    "مسلسلات رمضان 2026": null,
-   "المهاجر الحلقة 6": null
+   "المهاجر الحلقة 6": null,
+   "المهاجر الحلقة 5": null,
+   "المهاجر الحلقة 11": null,
+   "المهاجر الحلقة 12": null,
+   "المهاجر الحلقة 20": null,
+   "المهاجر الحلقة 13": null,
+   "المهاجر الحلقة 10": null,
+   "المهاجر الحلقة 9": null,
+   "المهاجر الحلقة 8": null
   }
  },
  "sweets": {
@@ -281,7 +285,7 @@
    },
    {
     "seed": "Zlabia",
-    "name": "Jalebi",
+    "name": "Zlabia",
     "keyword": "/m/04nyjg",
     "kind": "pinned"
    },
@@ -305,15 +309,15 @@
    },
    {
     "seed": "Tcharek",
-    "name": "Gazelle ankles",
-    "keyword": "/g/1hl3h99v2",
-    "kind": "Food"
+    "name": "Tcharek",
+    "keyword": "tcharek + تشاراك",
+    "kind": "pinned"
    },
    {
     "seed": "Dziriat",
     "name": "Dziriat",
-    "keyword": "Dziriat",
-    "kind": "search term"
+    "keyword": "dziriat + دزيريات",
+    "kind": "pinned"
    },
    {
     "seed": "Mchewek",
@@ -324,20 +328,20 @@
    {
     "seed": "Ghribia",
     "name": "Ghribia",
-    "keyword": "Ghribia",
-    "kind": "search term"
+    "keyword": "ghribia + غريبية",
+    "kind": "pinned"
    },
    {
     "seed": "Arayech",
     "name": "Arayech",
-    "keyword": "Arayech",
-    "kind": "search term"
+    "keyword": "arayech + عرايش",
+    "kind": "pinned"
    },
    {
     "seed": "Bniouen",
     "name": "Bniouen",
-    "keyword": "Bniouen",
-    "kind": "search term"
+    "keyword": "bniouen + بنيون",
+    "kind": "pinned"
    },
    {
     "seed": "Mkhabez",
@@ -371,7 +375,11 @@
    "pulao near me": null,
    "best vegan cheese": null,
    "banana prompts": null,
-   "banana": null
+   "banana": null,
+   "best vegan cookbooks": null,
+   "with": null,
+   "sardine": null,
+   "خضار": null
   }
  },
  "football": {
@@ -529,7 +537,11 @@
    "المغرب والسنغال مباشر": null,
    "fifa world cup": null,
    "مباراة المغرب وفرنسا": null,
-   "مباراة المغرب اليوم": null
+   "مباراة المغرب اليوم": null,
+   "هدف بولبينة اليوم": null,
+   "الجزائر ضد نيجيريا": null,
+   "كأس العالم 2026": null,
+   "كاس العالم 2026": null
   }
  },
  "bac": {
@@ -654,12 +666,6 @@
     "kind": "Algerian singer and songwriter"
    },
    {
-    "seed": "DJ Snake",
-    "name": "Major Lazer",
-    "keyword": "/m/05zn5hk",
-    "kind": "Musical group"
-   },
-   {
     "seed": "Rim'K",
     "name": "Rim'K",
     "keyword": "/m/01wdrrj",
@@ -670,6 +676,12 @@
     "name": "Lounès Matoub",
     "keyword": "/m/01vhgkk",
     "kind": "Algerian singer and poet"
+   },
+   {
+    "seed": "Idir",
+    "name": "Hatsune Miku",
+    "keyword": "/g/120zzxxj",
+    "kind": "Musical artist"
    },
    {
     "seed": "Warda Al-Jazairia",
@@ -702,20 +714,30 @@
     "discovered": "2026-11-23"
    },
    {
+    "name": "Michael Jackson",
+    "keyword": "/m/09889g",
+    "kind": "American singer-songwriter and dancer",
+    "discovered": "2026-11-28"
+   },
+   {
+    "name": "Spell Songs",
+    "keyword": "/g/11s0hccr1f",
+    "kind": "Musical group",
+    "discovered": "2026-11-28"
+   },
+   {
+    "name": "Cheb Zaki",
+    "keyword": "/g/11b7_vv0r1",
+    "kind": "Musical artist",
+    "discovered": "2026-11-28"
+   },
+   {
     "seed": "TIF",
     "name": "TIF",
     "keyword": null,
     "kind": "not found",
-    "checked": "2026-11-23",
-    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|None"
-   },
-   {
-    "seed": "Idir",
-    "name": "Idir",
-    "keyword": null,
-    "kind": "not found",
-    "checked": "2026-11-23",
-    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|None"
+    "checked": "2026-11-28",
+    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|TIF rapper"
    }
   ],
   "checked": {
@@ -738,7 +760,26 @@
     "name": "Lulu",
     "keyword": "/m/016jcm",
     "kind": "Singer"
-   }
+   },
+   "رومي": null,
+   "michael jackson": {
+    "name": "Michael Jackson",
+    "keyword": "/m/09889g",
+    "kind": "American singer-songwriter and dancer"
+   },
+   "songs": {
+    "name": "Spell Songs",
+    "keyword": "/g/11s0hccr1f",
+    "kind": "Musical group"
+   },
+   "cheb zaki": {
+    "name": "Cheb Zaki",
+    "keyword": "/g/11b7_vv0r1",
+    "kind": "Musical artist"
+   },
+   "بلال صغير": null,
+   "عشت وشفت": null,
+   "اخوتي": null
   }
  }
 }
