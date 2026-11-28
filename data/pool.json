@@ -281,7 +281,7 @@
    },
    {
     "seed": "Zlabia",
-    "name": "Jalebi",
+    "name": "Zlabia",
     "keyword": "/m/04nyjg",
     "kind": "pinned"
    },
@@ -305,15 +305,15 @@
    },
    {
     "seed": "Tcharek",
-    "name": "Gazelle ankles",
-    "keyword": "/g/1hl3h99v2",
-    "kind": "Food"
+    "name": "Tcharek",
+    "keyword": "tcharek + تشاراك",
+    "kind": "pinned"
    },
    {
     "seed": "Dziriat",
     "name": "Dziriat",
-    "keyword": "Dziriat",
-    "kind": "search term"
+    "keyword": "dziriat + دزيريات",
+    "kind": "pinned"
    },
    {
     "seed": "Mchewek",
@@ -324,20 +324,20 @@
    {
     "seed": "Ghribia",
     "name": "Ghribia",
-    "keyword": "Ghribia",
-    "kind": "search term"
+    "keyword": "ghribia + غريبية",
+    "kind": "pinned"
    },
    {
     "seed": "Arayech",
     "name": "Arayech",
-    "keyword": "Arayech",
-    "kind": "search term"
+    "keyword": "arayech + عرايش",
+    "kind": "pinned"
    },
    {
     "seed": "Bniouen",
     "name": "Bniouen",
-    "keyword": "Bniouen",
-    "kind": "search term"
+    "keyword": "bniouen + بنيون",
+    "kind": "pinned"
    },
    {
     "seed": "Mkhabez",
@@ -371,7 +371,11 @@
    "pulao near me": null,
    "best vegan cheese": null,
    "banana prompts": null,
-   "banana": null
+   "banana": null,
+   "best vegan cookbooks": null,
+   "with": null,
+   "sardine": null,
+   "خضار": null
   }
  },
  "football": {
