@@ -168,5 +168,577 @@
    "kimi": null,
    "فيات باندا": null
   }
+ },
+ "tv": {
+  "entries": [
+   {
+    "seed": "Ennahar TV",
+    "name": "Ennahar TV",
+    "keyword": "/g/12mb3nyc_",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "Echorouk TV",
+    "name": "Echorouk TV",
+    "keyword": "/g/11cft_9wd",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "Echorouk News",
+    "name": "Echorouk News",
+    "keyword": "/g/1pznmhtf9",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "El Bilad TV",
+    "name": "El Bilad TV",
+    "keyword": "/g/11b6nwcvkk",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "Samira TV",
+    "name": "Samira TV",
+    "keyword": "/g/12nvpdy6s",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "El Heddaf TV",
+    "name": "El Heddaf TV",
+    "keyword": "/g/11bxfywdn0",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "El Hayat TV",
+    "name": "El Hayat TV",
+    "keyword": "/g/11ghsfl17m",
+    "kind": "Television channel"
+   },
+   {
+    "seed": "El Djazairia One",
+    "name": "El Djazairia One",
+    "keyword": "/g/11cfv9cl4",
+    "kind": "Satellite television channel"
+   },
+   {
+    "seed": "Beur TV",
+    "name": "Beur TV",
+    "keyword": "/m/0j289ft",
+    "kind": "Television broadcaster"
+   },
+   {
+    "seed": "Canal Algérie",
+    "name": "TV2",
+    "keyword": "/g/120ph2v7",
+    "kind": "Algerian TV channel"
+   },
+   {
+    "seed": "beIN Sports",
+    "name": "beIN Sports",
+    "keyword": "/g/121m7kkf",
+    "kind": "Turkish TV channel"
+   },
+   {
+    "seed": "Al Jazeera",
+    "name": "Al Jazeera English",
+    "keyword": "/m/07rr1j",
+    "kind": "TV network"
+   },
+   {
+    "seed": "AL24 News",
+    "name": "AL24 News",
+    "keyword": null,
+    "kind": "not found",
+    "checked": "2026-11-23",
+    "rule": "\\b(tv|television|news|sports)\\b.*\\b(channel|network|station)\\b|\\bbroadcaster\\b|None"
+   },
+   {
+    "seed": "MBC",
+    "name": "MBC",
+    "keyword": null,
+    "kind": "not found",
+    "checked": "2026-11-23",
+    "rule": "\\b(tv|television|news|sports)\\b.*\\b(channel|network|station)\\b|\\bbroadcaster\\b|None"
+   }
+  ],
+  "checked": {
+   "المهاجر": null,
+   "المهاجر الحلقة 1": null,
+   "مسلسل المهاجر": null,
+   "المهاجر الحلقة 2": null,
+   "مسلسل الكية": null,
+   "المهاجر الحلقة 4": null,
+   "مسلسلات رمضان 2026": null,
+   "المهاجر الحلقة 6": null
+  }
+ },
+ "sweets": {
+  "entries": [
+   {
+    "seed": "Baklava",
+    "name": "Baklava",
+    "keyword": "/m/0g07j",
+    "kind": "pinned"
+   },
+   {
+    "seed": "Zlabia",
+    "name": "Jalebi",
+    "keyword": "/m/04nyjg",
+    "kind": "pinned"
+   },
+   {
+    "seed": "Makroud",
+    "name": "Makroudh",
+    "keyword": "/m/03h5s8n",
+    "kind": "Food"
+   },
+   {
+    "seed": "Griwech",
+    "name": "Griwech",
+    "keyword": "/g/121fwswt",
+    "kind": "Food"
+   },
+   {
+    "seed": "Kalb el louz",
+    "name": "Qalb El Louz",
+    "keyword": "/g/1211pq_9",
+    "kind": "Food"
+   },
+   {
+    "seed": "Tcharek",
+    "name": "Gazelle ankles",
+    "keyword": "/g/1hl3h99v2",
+    "kind": "Food"
+   },
+   {
+    "seed": "Dziriat",
+    "name": "Dziriat",
+    "keyword": "Dziriat",
+    "kind": "search term"
+   },
+   {
+    "seed": "Mchewek",
+    "name": "Mchewek",
+    "keyword": "/g/120t9sx2",
+    "kind": "Food"
+   },
+   {
+    "seed": "Ghribia",
+    "name": "Ghribia",
+    "keyword": "Ghribia",
+    "kind": "search term"
+   },
+   {
+    "seed": "Arayech",
+    "name": "Arayech",
+    "keyword": "Arayech",
+    "kind": "search term"
+   },
+   {
+    "seed": "Bniouen",
+    "name": "Bniouen",
+    "keyword": "Bniouen",
+    "kind": "search term"
+   },
+   {
+    "seed": "Mkhabez",
+    "name": "Mkhabez",
+    "keyword": "Mkhabez",
+    "kind": "search term"
+   },
+   {
+    "seed": "Basbousa",
+    "name": "Basbousa",
+    "keyword": "/m/03qj7cp",
+    "kind": "Cake"
+   },
+   {
+    "seed": "Kunafa",
+    "name": "Knafeh",
+    "keyword": "/m/08l55l",
+    "kind": "Food"
+   },
+   {
+    "seed": "Qatayef",
+    "name": "Qatayef",
+    "keyword": "/m/03hjt1s",
+    "kind": "Food"
+   }
+  ],
+  "checked": {
+   "elote near me": null,
+   "حلويات العيد 2026": null,
+   "quenq com": null,
+   "pulao near me": null,
+   "best vegan cheese": null,
+   "banana prompts": null,
+   "banana": null
+  }
+ },
+ "football": {
+  "entries": [
+   {
+    "seed": "Riyad Mahrez",
+    "name": "Riyad Mahrez",
+    "keyword": "/m/0_1k32v",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Lionel Messi",
+    "name": "Lionel Messi",
+    "keyword": "/m/06qjgc",
+    "kind": "Argentine soccer player"
+   },
+   {
+    "seed": "Cristiano Ronaldo",
+    "name": "Cristiano Ronaldo",
+    "keyword": "/m/02xt6q",
+    "kind": "Portuguese soccer player"
+   },
+   {
+    "seed": "Kylian Mbappé",
+    "name": "Kylian Mbappé",
+    "keyword": "/g/11bx55_6wp",
+    "kind": "French soccer player"
+   },
+   {
+    "seed": "Erling Haaland",
+    "name": "Erling Haaland",
+    "keyword": "/g/11c6y_yl51",
+    "kind": "Norwegian soccer player"
+   },
+   {
+    "seed": "Lamine Yamal",
+    "name": "Lamine Yamal",
+    "keyword": "/g/11s7l7bjz_",
+    "kind": "Spanish soccer player"
+   },
+   {
+    "seed": "Vinícius Júnior",
+    "name": "Vinícius Júnior",
+    "keyword": "/g/11ddzx0882",
+    "kind": "Brazilian soccer player"
+   },
+   {
+    "seed": "Mohamed Salah",
+    "name": "Mohamed Salah",
+    "keyword": "/m/0j3r_bk",
+    "kind": "Egyptian soccer player"
+   },
+   {
+    "seed": "Neymar",
+    "name": "Neymar",
+    "keyword": "/m/03m5111",
+    "kind": "Brazilian soccer player"
+   },
+   {
+    "seed": "Jude Bellingham",
+    "name": "Jude Bellingham",
+    "keyword": "/g/11fmst6bq8",
+    "kind": "English soccer player"
+   },
+   {
+    "seed": "Mohamed Amoura",
+    "name": "Mohamed Amoura",
+    "keyword": "/g/11j8hz43bj",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Ismaël Bennacer",
+    "name": "Ismaël Bennacer",
+    "keyword": "/g/11b88tzbr3",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Rayan Aït-Nouri",
+    "name": "Rayan Aït-Nouri",
+    "keyword": "/g/11f54kjhdh",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Baghdad Bounedjah",
+    "name": "Baghdad Bounedjah",
+    "keyword": "/m/0h7nsfq",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Amine Gouiri",
+    "name": "Amine Gouiri",
+    "keyword": "/g/11f15lf8ff",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Farès Chaïbi",
+    "name": "Farès Chaïbi",
+    "keyword": "/g/11l4lv3n37",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Youcef Belaïli",
+    "name": "Youcef Belaïli",
+    "keyword": "/m/0g57zzh",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Islam Slimani",
+    "name": "Islam Slimani",
+    "keyword": "/m/0gh6hy_",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Aïssa Mandi",
+    "name": "Aïssa Mandi",
+    "keyword": "/m/0h3t5xk",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Ramy Bensebaini",
+    "name": "Ramy Bensebaini",
+    "keyword": "/m/0115cl5c",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Houssem Aouar",
+    "name": "Houssem Aouar",
+    "keyword": "/g/11dxb109hd",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Saïd Benrahma",
+    "name": "Saïd Benrahma",
+    "keyword": "/m/0y69d4c",
+    "kind": "Algerian soccer player"
+   },
+   {
+    "seed": "Anis Hadj Moussa",
+    "name": "Anis Hadj Moussa",
+    "keyword": "/g/11rss2rcnq",
+    "kind": "Soccer player"
+   },
+   {
+    "seed": "Ibrahim Maza",
+    "name": "Ibrahim Maza",
+    "keyword": "/g/11q93xb_y2",
+    "kind": "Soccer player"
+   }
+  ],
+  "checked": {
+   "ballon d'or 2026": null,
+   "مصر ضد الارجنتين": null,
+   "الجزائر ضد الارجنتين": null,
+   "مباراة المغرب والسنغال": null,
+   "المغرب والسنغال مباشر": null,
+   "fifa world cup": null,
+   "مباراة المغرب وفرنسا": null,
+   "مباراة المغرب اليوم": null
+  }
+ },
+ "bac": {
+  "entries": [
+   {
+    "seed": "Baccalauréat",
+    "name": "Baccalauréat",
+    "keyword": "/m/01tc8y",
+    "kind": "pinned"
+   },
+   {
+    "seed": "Équipe nationale",
+    "name": "Algeria national football team",
+    "keyword": "/m/03_qj1",
+    "kind": "pinned"
+   }
+  ],
+  "checked": {}
+ },
+ "music": {
+  "entries": [
+   {
+    "seed": "Soolking",
+    "name": "Soolking",
+    "keyword": "/g/11fj327wrx",
+    "kind": "Algerian singer and rapper"
+   },
+   {
+    "seed": "L'Algérino",
+    "name": "L'Algérino",
+    "keyword": "/m/04gvf3y",
+    "kind": "pinned"
+   },
+   {
+    "seed": "Cheb Khaled",
+    "name": "Khaled",
+    "keyword": "/m/050f73",
+    "kind": "Musician"
+   },
+   {
+    "seed": "Cheb Mami",
+    "name": "Cheb Mami",
+    "keyword": "/m/03f5kpn",
+    "kind": "Algerian singer and songwriter"
+   },
+   {
+    "seed": "Cheb Bilal",
+    "name": "Cheb Bilal",
+    "keyword": "/m/04cqlpx",
+    "kind": "Algerian singer"
+   },
+   {
+    "seed": "Cheb Hasni",
+    "name": "Cheb Hasni",
+    "keyword": "/m/01nlm1y",
+    "kind": "Algerian singer"
+   },
+   {
+    "seed": "Kader Japonais",
+    "name": "Kader Japonais",
+    "keyword": "/m/0dmq4nf",
+    "kind": "Algerian singer"
+   },
+   {
+    "seed": "Cheb Bello",
+    "name": "Cheb Bello",
+    "keyword": "/g/11c45jt351",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Bilal Sghir",
+    "name": "Bilal Sghir",
+    "keyword": "/g/11b7_txknb",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Faycel Sghir",
+    "name": "Faycel Sghir",
+    "keyword": "/g/11fxx4747y",
+    "kind": "Singer"
+   },
+   {
+    "seed": "Didine Canon 16",
+    "name": "Didine Canon 16",
+    "keyword": "/g/11f5mkvyd4",
+    "kind": "Algerian rapper"
+   },
+   {
+    "seed": "Mouh Milano",
+    "name": "Moh Milano",
+    "keyword": "/g/11by_mbydr",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Djalil Palermo",
+    "name": "Djalil Palermo",
+    "keyword": "/g/11f54x3smh",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Trap King",
+    "name": "Trap king",
+    "keyword": "/g/11cn0vy73g",
+    "kind": "Rapper"
+   },
+   {
+    "seed": "Flenn",
+    "name": "Flenn",
+    "keyword": "/g/11dd_lnt4f",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Phobia Isaac",
+    "name": "PHOBIA ISAAC",
+    "keyword": "/g/11f3wbv41w",
+    "kind": "Musical artist"
+   },
+   {
+    "seed": "Raja Meziane",
+    "name": "Raja Meziane",
+    "keyword": "/g/11h6087ldc",
+    "kind": "Algerian singer and songwriter"
+   },
+   {
+    "seed": "DJ Snake",
+    "name": "Major Lazer",
+    "keyword": "/m/05zn5hk",
+    "kind": "Musical group"
+   },
+   {
+    "seed": "Rim'K",
+    "name": "Rim'K",
+    "keyword": "/m/01wdrrj",
+    "kind": "French rapper"
+   },
+   {
+    "seed": "Lounès Matoub",
+    "name": "Lounès Matoub",
+    "keyword": "/m/01vhgkk",
+    "kind": "Algerian singer and poet"
+   },
+   {
+    "seed": "Warda Al-Jazairia",
+    "name": "Warda Al-Jazairia",
+    "keyword": "/m/01r5yyz",
+    "kind": "Algerian singer"
+   },
+   {
+    "seed": "Zaho",
+    "name": "Zaho",
+    "keyword": "/m/01wn1lf",
+    "kind": "Algerian-Canadian singer"
+   },
+   {
+    "name": "Shakira",
+    "keyword": "/m/01wj18h",
+    "kind": "Colombian singer-songwriter and dancer",
+    "discovered": "2026-11-23"
+   },
+   {
+    "name": "Mohamed Benchenet",
+    "keyword": "/g/11bt_2skhz",
+    "kind": "Singer",
+    "discovered": "2026-11-23"
+   },
+   {
+    "name": "Lulu",
+    "keyword": "/m/016jcm",
+    "kind": "Singer",
+    "discovered": "2026-11-23"
+   },
+   {
+    "seed": "TIF",
+    "name": "TIF",
+    "keyword": null,
+    "kind": "not found",
+    "checked": "2026-11-23",
+    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|None"
+   },
+   {
+    "seed": "Idir",
+    "name": "Idir",
+    "keyword": null,
+    "kind": "not found",
+    "checked": "2026-11-23",
+    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|None"
+   }
+  ],
+  "checked": {
+   "اغاني راي 2026": null,
+   "اغاني 2026": null,
+   "راي جديد 2026": null,
+   "top songs": null,
+   "shakira": {
+    "name": "Shakira",
+    "keyword": "/m/01wj18h",
+    "kind": "Colombian singer-songwriter and dancer"
+   },
+   "محمد بن شنات": {
+    "name": "Mohamed Benchenet",
+    "keyword": "/g/11bt_2skhz",
+    "kind": "Singer"
+   },
+   "يوسف": null,
+   "لولو": {
+    "name": "Lulu",
+    "keyword": "/m/016jcm",
+    "kind": "Singer"
+   }
+  }
  }
 }

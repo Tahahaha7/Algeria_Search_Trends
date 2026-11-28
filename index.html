@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Search Trends in Algeria | Exploratory Data Visualization</title>
 <meta name="description" content="Exploratory Data Visualization">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#006233">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1F3C88">
 <link rel="canonical" href="https://tahahaha7.github.io/Algeria_Search_Trends/">
 <meta property="og:title" content="Google Search Trends in Algeria">
 <meta property="og:description" content="Exploratory Data Visualization">
@@ -18,47 +18,34 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Literata:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 
 <style>
-/* ---------- Tokens ---------- */
+/* ---------- Palette: the glazes of zellige tilework on a plaster wall ----------
+   One set of colours does every job on the page: the lattice, the bands, the badges, the charts and the map. */
 :root {
-  --bg: #F1F4F0;          /* chalk */
-  --surface: #FFFFFF;
-  --ink: #13251D;
-  --ink-soft: #55665E;
-  --line: #CFD9D2;
-  --green: #006233;       /* flag green: web search */
-  --green-tint: #E0ECE4;
-  --red: #D21034;         /* flag red: YouTube */
-  --red-tint: #FBE4E8;
+  color-scheme: light;
+  --plaster: #F4EEE3;      /* the wall */
+  --lattice: #E4D9C6;      /* the star lattice, a shade deeper than the wall */
+  --grout: #D9CCB6;        /* the lines between tiles */
+  --chalk: #FFFDF8;        /* an unglazed tile: every card */
+  --ink: #231915;          /* manganese, for text */
+  --ink-soft: #4F443A;
+  --cobalt: #1F3C88;
+  --emerald: #0F6B4F;
+  --terracotta: #B8532A;
+  --saffron: #C98A12;
+  --saffron-bright: #E0A526;
+  --aubergine: #6A2C5A;
+  --turquoise: #17807E;
+  --band: var(--cobalt);
 
-  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --body: "Literata", Georgia, "Times New Roman", serif;
+  --s1: var(--cobalt); --s2: var(--terracotta); --s3: var(--emerald); --s4: var(--saffron); --s5: var(--aubergine);   /* chart colours, in rank order */
 
-  --wrap: 66rem;
-  --measure: 40rem;
-
-  /* Chart heights. Google's loader resizes each chart to fit when it can;
-     these are the floor, so a chart is never cropped if that fails. */
-  --h-timeseries: 430px;
-  --h-map: 560px;
-}
-@media (max-width: 720px) {
-  :root { --h-map: 720px; }  /* map and region list stack on narrow screens */
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0D1813;
-    --surface: #15241D;
-    --ink: #E8EFEA;
-    --ink-soft: #9DB0A6;
-    --line: #2A3D33;
-    --green: #5ED19A;
-    --green-tint: #173326;
-    --red: #FF7A8A;
-    --red-tint: #3A1820;
-  }
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: 70rem;
+  --measure: 42rem;
+  --pad: clamp(1rem, 2.2vw, 1.5rem);
 }
 
 /* ---------- Base ---------- */
@@ -67,528 +54,547 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--plaster) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2288%22 height=%2288%22 viewBox=%220 0 88 88%22 fill=%22none%22 stroke=%22%23EBE3D5%22 stroke-opacity=%221%22 stroke-width=%221.5%22%3E%3Cpolygon points=%2274.0,44.0 65.2,52.8 65.2,65.2 52.8,65.2 44.0,74.0 35.2,65.2 22.8,65.2 22.8,52.8 14.0,44.0 22.8,35.2 22.8,22.8 35.2,22.8 44.0,14.0 52.8,22.8 65.2,22.8 65.2,35.2%22/%3E%3Cpolygon points=%22-10,0 0,-10 10,0 0,10%22/%3E%3Cpolygon points=%22-10,88 0,78 10,88 0,98%22/%3E%3Cpolygon points=%2278,0 88,-10 98,0 88,10%22/%3E%3Cpolygon points=%2278,88 88,78 98,88 88,98%22/%3E%3Cpath d=%22M74.0 44.0L88.0 44.0%22/%3E%3Cpath d=%22M14.0 44.0L0.0 44.0%22/%3E%3Cpath d=%22M44.0 74.0L44.0 88.0%22/%3E%3Cpath d=%22M44.0 14.0L44.0 0.0%22/%3E%3Cpath d=%22M65.2 65.2L83.0 83.0%22/%3E%3Cpath d=%22M22.8 22.8L5.0 5.0%22/%3E%3Cpath d=%22M65.2 22.8L83.0 5.0%22/%3E%3Cpath d=%22M22.8 65.2L5.0 83.0%22/%3E%3C/svg%3E") 0 0 / 88px 88px;
   color: var(--ink);
-  font: 400 1.125rem/1.7 var(--body);
+  font: 400 1rem/1.6 var(--font);
 }
-a { color: var(--green); text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
-a:hover { text-decoration-thickness: 0.14em; }
-:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
-img { max-width: 100%; height: auto; display: block; }
-
-.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
-
-.skip {
-  position: absolute; left: 1rem; top: -4rem;
-  background: var(--surface); padding: 0.5rem 0.9rem; border-radius: 0.5rem;
-  font: 600 0.9375rem var(--display);
-}
+a { color: var(--cobalt); text-underline-offset: 0.18em; }
+:focus-visible { outline: 2px solid var(--saffron-bright); outline-offset: 2px; border-radius: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(100% - 2rem, var(--wrap)); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 2; padding: 0.5rem 0.9rem; border-radius: 4px; background: var(--chalk); font-weight: 600; }
 .skip:focus { top: 1rem; }
+.star { flex: none; width: 1rem; height: 1rem; fill: var(--glaze, currentColor); }
 
-/* ---------- Top strip ---------- */
-.top {
-  display: flex; justify-content: space-between; align-items: baseline;
-  gap: 1rem; flex-wrap: wrap;
-  padding-block: 1.25rem;
-  font: 400 0.9375rem/1.4 var(--display);
-  color: var(--ink-soft);
+/* ---------- The band: a glazed wall carrying the title, the introduction and the doodle ---------- */
+.band { background: var(--band) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2288%22 height=%2288%22 viewBox=%220 0 88 88%22 fill=%22none%22 stroke=%22%23FFFDF8%22 stroke-opacity=%220.11%22 stroke-width=%221.5%22%3E%3Cpolygon points=%2274.0,44.0 65.2,52.8 65.2,65.2 52.8,65.2 44.0,74.0 35.2,65.2 22.8,65.2 22.8,52.8 14.0,44.0 22.8,35.2 22.8,22.8 35.2,22.8 44.0,14.0 52.8,22.8 65.2,22.8 65.2,35.2%22/%3E%3Cpolygon points=%22-10,0 0,-10 10,0 0,10%22/%3E%3Cpolygon points=%22-10,88 0,78 10,88 0,98%22/%3E%3Cpolygon points=%2278,0 88,-10 98,0 88,10%22/%3E%3Cpolygon points=%2278,88 88,78 98,88 88,98%22/%3E%3Cpath d=%22M74.0 44.0L88.0 44.0%22/%3E%3Cpath d=%22M14.0 44.0L0.0 44.0%22/%3E%3Cpath d=%22M44.0 74.0L44.0 88.0%22/%3E%3Cpath d=%22M44.0 14.0L44.0 0.0%22/%3E%3Cpath d=%22M65.2 65.2L83.0 83.0%22/%3E%3Cpath d=%22M22.8 22.8L5.0 5.0%22/%3E%3Cpath d=%22M65.2 22.8L83.0 5.0%22/%3E%3Cpath d=%22M22.8 65.2L5.0 83.0%22/%3E%3C/svg%3E") 0 0 / 88px 88px; color: var(--chalk); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding-block: 0.9rem; }
+.bar__name { margin: 0; color: #fffdf8cc; font-size: 0.9375rem; font-weight: 500; }
+.button { padding: 0.4rem 0.85rem; border: 1px solid #fffdf880; border-radius: 4px; color: var(--chalk); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--chalk); color: var(--band); }
+.hero { display: grid; gap: 1.75rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: clamp(1.25rem, 4vw, 3rem) clamp(2.25rem, 6vw, 4.25rem); }
+@media (min-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); }
+  .hero__art { order: 2; }
 }
-.top p { margin: 0; }
-.top a { font-weight: 600; }
+h1 { margin: 0 0 0.9rem; font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.6rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+.hero__text p { margin: 0 0 0.75rem; max-width: 40rem; color: var(--chalk); font-size: 1.0625rem; }
+.hero__text p:last-child { margin-bottom: 0; }
+.hero__text { background: var(--band); box-shadow: 0 0 2rem 1.75rem var(--band); }   /* the lattice fades out behind the words */
+.hero a { color: var(--chalk); }
+.hero__art { position: relative; z-index: 1; margin: 0; }
+.hero__art img { width: 100%; border: 8px solid var(--chalk); border-radius: 3px; background: var(--chalk); box-shadow: 0 0 0 3px var(--saffron-bright); }
+.hero__art figcaption { margin-top: 0.75rem; color: #fffdf8b3; font-size: 0.8125rem; }
 
-/* ---------- Hero: the title is the query, the chapters are its suggestions ---------- */
-.hero { padding-top: clamp(1.5rem, 5vw, 3.5rem); }
+/* ---------- The frieze: one row of the same lattice in full glaze ---------- */
+.frieze { height: 44px; background: var(--chalk) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2288%22 height=%2288%22 viewBox=%220 0 88 88%22%3E%3Crect width=%2288%22 height=%2288%22 fill=%22%23FFFDF8%22/%3E%3Cg fill=%22none%22 stroke=%22%231F3C88%22 stroke-width=%223%22%3E%3Cpath d=%22M74.0 44.0L88.0 44.0%22/%3E%3Cpath d=%22M14.0 44.0L0.0 44.0%22/%3E%3Cpath d=%22M44.0 74.0L44.0 88.0%22/%3E%3Cpath d=%22M44.0 14.0L44.0 0.0%22/%3E%3Cpath d=%22M65.2 65.2L83.0 83.0%22/%3E%3Cpath d=%22M22.8 22.8L5.0 5.0%22/%3E%3Cpath d=%22M65.2 22.8L83.0 5.0%22/%3E%3Cpath d=%22M22.8 65.2L5.0 83.0%22/%3E%3C/g%3E%3Cpolygon points=%2274.0,44.0 65.2,52.8 65.2,65.2 52.8,65.2 44.0,74.0 35.2,65.2 22.8,65.2 22.8,52.8 14.0,44.0 22.8,35.2 22.8,22.8 35.2,22.8 44.0,14.0 52.8,22.8 65.2,22.8 65.2,35.2%22 fill=%22%230F6B4F%22/%3E%3Ccircle cx=%2244%22 cy=%2244%22 r=%229%22 fill=%22%23E0A526%22/%3E%3Cg fill=%22%23B8532A%22%3E%3Cpolygon points=%22-10,0 0,-10 10,0 0,10%22/%3E%3Cpolygon points=%22-10,88 0,78 10,88 0,98%22/%3E%3Cpolygon points=%2278,0 88,-10 98,0 88,10%22/%3E%3Cpolygon points=%2278,88 88,78 98,88 88,98%22/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 44px 44px repeat-x; border-block: 3px solid var(--saffron-bright); }
 
-.search {
-  background: var(--surface);
-  border: 2px solid var(--green);
-  border-radius: clamp(1.25rem, 3vw, 2rem);
-  overflow: hidden;
+/* ---------- Section tabs: a row of small tiles ---------- */
+.tabs { margin-top: 1.5rem; }
+.tabs ul { display: flex; gap: 6px; margin: 0; padding: 2px 0 6px; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.tabs a {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.85rem; white-space: nowrap;
+  background: var(--chalk); border: 1px solid var(--grout); border-radius: 4px;
+  color: var(--ink); font-size: 0.9375rem; font-weight: 600; text-decoration: none;
 }
-.search__field {
-  display: flex; align-items: flex-start;
-  gap: clamp(0.7rem, 1.6vw, 1.1rem);
-  padding: clamp(1.1rem, 2.8vw, 1.9rem) clamp(1.1rem, 3vw, 2.25rem);
-}
-.search__field svg {
-  flex: none;
-  width: clamp(1.5rem, 1rem + 2vw, 2.5rem); height: auto;
-  margin-top: 0.22em;
-  color: var(--green);
-}
-h1 {
-  margin: 0;
-  font: 700 clamp(1.9rem, 1rem + 3.6vw, 3.4rem)/1.08 var(--display);
-  letter-spacing: -0.025em;
-}
-.untyped { visibility: hidden; }
-.caret { position: relative; }
-.caret::after {
-  content: ""; position: absolute;
-  left: 0.05em; bottom: 0.02em;
-  width: 0.07em; height: 0.92em;
-  background: var(--red); border-radius: 1px;
-}
+.tabs a:hover { background: var(--glaze); border-color: var(--glaze); color: #fff; }
+.tabs a:hover .star { fill: #fff; }
 
-.search__list {
-  list-style: none; margin: 0;
-  padding: 0.5rem;
-  border-top: 1px solid var(--line);
-}
-.search__list a {
-  display: flex; align-items: center; gap: 0.9rem;
-  padding: 0.7rem clamp(0.6rem, 2vw, 1.6rem);
-  border-radius: 0.9rem;
-  color: var(--ink); text-decoration: none;
-  font: 400 1.125rem/1.3 var(--display);
-}
-.search__list a:hover,
-.search__list a:focus-visible { background: var(--green-tint); }
-.search__list svg { flex: none; width: 1.05rem; height: auto; color: var(--ink-soft); }
-.search__q { flex: 1; text-transform: lowercase; }
-.search__src { font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
-.search__src--web { color: var(--green); }
-.search__src--yt { color: var(--red); }
+/* ---------- Sections ---------- */
+.chapter { padding-top: clamp(2.5rem, 6vw, 4.25rem); scroll-margin-top: 0.5rem; }
+.chapter__top { width: fit-content; max-width: 100%; background: var(--plaster); box-shadow: 0 0 1.25rem 1rem var(--plaster); }   /* and behind each section's heading and lead */
+.chapter__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.4rem; }
+.chapter__head .star { width: 1.6rem; height: 1.6rem; }
+h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.1rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; }
+.chapter__lead { margin: 0; max-width: var(--measure); color: var(--ink); font-size: 1.0625rem; }
+.badge { padding: 0.2rem 0.55rem; border-radius: 3px; color: #fff; font-size: 0.8125rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.badge--green { background: var(--emerald); }
+.badge--red { background: var(--terracotta); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .caret::after { animation: blink 1.2s steps(1) 8; }
-  .search__list li {
-    transition: opacity 0.35s ease, transform 0.35s ease;
-    transition-delay: calc(var(--i, 0) * 55ms);
-  }
-  .search.is-typing .search__list li {
-    opacity: 0; transform: translateY(-0.4rem); transition: none;
-  }
-}
-@keyframes blink { 50% { opacity: 0; } }
-
-/* ---------- Chapters ---------- */
-.chapter { padding-top: clamp(3rem, 7vw, 5.5rem); scroll-margin-top: 0.5rem; }
-.chapter__head {
-  display: flex; flex-wrap: wrap; align-items: center;
-  gap: 0.6rem 1rem;
-  margin-bottom: 1.1rem;
-}
-h2 {
-  margin: 0;
-  font: 700 clamp(1.7rem, 1.2rem + 2vw, 2.6rem)/1.1 var(--display);
-  letter-spacing: -0.02em;
-}
-.chip {
-  font: 600 0.8125rem/1 var(--display);
-  padding: 0.45em 0.8em; border-radius: 999px;
-  white-space: nowrap;
-}
-.chip--web { background: var(--green-tint); color: var(--green); }
-.chip--yt { background: var(--red-tint); color: var(--red); }
-
-.prose > * { max-width: var(--measure); }
-.prose p { margin: 0 0 1.1em; }
-.prose ul { margin: 0 0 1.1em; padding-left: 1.2em; }
-.prose li { margin-bottom: 0.4em; }
-.prose li::marker { color: var(--green); }
-
-/* Introduction: prose beside the doodle */
-.intro { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; }
-@media (min-width: 860px) { .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); } }
-.doodle { margin: 0; }
-.doodle img { border-radius: 1rem; border: 1px solid var(--line); background: #fff; }
-.doodle figcaption,
-.note {
-  font: 400 0.875rem/1.5 var(--display);
-  color: var(--ink-soft);
-}
-.doodle figcaption { margin-top: 0.6rem; }
-.note {
-  max-width: var(--measure);
-  margin: 1.5rem 0 0;
-  padding-left: 0.9rem;
-  border-left: 3px solid var(--green);
+/* ---------- Tiles: each section's cards are set like tiles, with grout between them ---------- */
+.live { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 1.25rem; padding: 6px; background: var(--grout); border-radius: 8px; }
+.card, .stamp, .live__empty { background: var(--chalk); border-radius: 3px; box-shadow: inset 0 1px 0 #fff; }
+.card { min-width: 0; padding: var(--pad); }
+.card h3 { margin: 0 0 0.15rem; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.card__hint { margin: 0 0 1rem; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.5; }
+.card--rank { order: 1; }
+.card--map { order: 2; }
+.card--plot { order: 3; }
+.card--rise { order: 4; }
+.stamp, .live__empty { order: 5; margin: 0; padding: 0.6rem var(--pad); color: var(--ink-soft); font-size: 0.8125rem; }
+@media (min-width: 900px) {
+  .live--map { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .live--map > * { grid-column: 1 / -1; }
+  .live--map > .card--rank { grid-column: 1; grid-row: 1; }
+  .live--map > .card--map { grid-column: 2; grid-row: 1; }
 }
 
-/* ---------- Charts ---------- */
-.chart { margin: 1.75rem 0 2.25rem; }
-.chart[data-type="TIMESERIES"] { --h: var(--h-timeseries); }
-.chart[data-type="GEO_MAP"] { --h: var(--h-map); }
-.chart__frame {
-  min-height: var(--h);
-  background: #fff;                 /* Google's embed is always white */
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
-  overflow: hidden;
-}
-.chart__frame iframe {
-  display: block; width: 100%;
-  height: var(--h); min-height: var(--h);
-  border: 0;
-  box-shadow: none !important;      /* the loader adds its own shadow inline */
-  border-radius: 0 !important;
-}
-.chart figcaption {
-  display: flex; flex-wrap: wrap; justify-content: space-between;
-  gap: 0.25rem 1.5rem;
-  margin-top: 0.7rem; padding-inline: 0.25rem;
-  font: 400 0.875rem/1.5 var(--display);
-  color: var(--ink-soft);
-}
-.chart__link { font-weight: 600; white-space: nowrap; }
+/* ---------- Inside the tiles: ranking, timeline, map, rising ---------- */
+.key { flex: none; width: 0.6rem; height: 0.6rem; margin-inline: 0.1rem; background: var(--c); transform: rotate(45deg); }   /* a small diamond, as in the lattice */
+.rank { display: grid; gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+.rank li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.3rem 0.75rem; }
+.rank__name { display: flex; align-items: center; gap: 0.6rem; min-width: 0; font-weight: 600; }
+.rank__name span:last-child { overflow-wrap: anywhere; }
+.rank__value { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.rank__bar { grid-column: 1 / -1; height: 0.5rem; border-radius: 2px; overflow: hidden; background: var(--plaster); }
+.rank__bar i { display: block; width: var(--w); height: 100%; background: var(--c); }
 
-/* ---------- Footer ---------- */
-.foot {
-  margin-top: clamp(3.5rem, 8vw, 6rem);
-  padding-block: 2rem 3.5rem;
-  border-top: 1px solid var(--line);
-}
-.foot h2 { font-size: 1.375rem; margin-bottom: 0.4rem; }
-.foot p { margin: 0; font: 400 1rem/1.6 var(--display); overflow-wrap: anywhere; }
+.plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.plot__grid { stroke: var(--lattice); stroke-width: 1; }
+.plot__tick { fill: var(--ink-soft); font: 400 0.75rem var(--font); }
+.plot__line { fill: none; stroke: var(--c); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.plot__guide { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+.plot__dot { fill: var(--c); stroke: var(--chalk); stroke-width: 1.5; }
+.read { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 1rem; min-height: 1.5em; margin: 0.6rem 0 0; color: var(--ink-soft); font-size: 0.875rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.read span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.read b { color: var(--ink); font-weight: 600; }
+
+.map { display: grid; gap: 1rem 1.5rem; align-items: center; }
+@media (min-width: 560px) { .map { grid-template-columns: minmax(0, 1fr) auto; } }
+.map svg { display: block; width: 100%; max-width: 30rem; height: auto; margin-inline: auto; touch-action: pan-y; }
+.map__area { fill: var(--c, var(--grout)); stroke: var(--chalk); stroke-width: 0.75; stroke-linejoin: round; }
+.map__area:hover, .map__area.is-on { stroke: var(--ink); stroke-width: 1.5; }
+.map__key { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.map__key li { display: flex; align-items: center; gap: 0.6rem; }
+.map__key b { font-weight: 600; }
+.map__key small { color: var(--ink-soft); font-size: 0.875rem; }
+.map__credit { margin: 0.4rem 0 0; color: var(--ink-soft); font-size: 0.75rem; }
+
+.rise { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.rise ul { margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.4; }
+.rise li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--lattice); }
+.rise li span:first-child { overflow-wrap: anywhere; }
+.rise li small { color: var(--ink-soft); }
+.rise li span:last-child { flex: none; color: var(--emerald); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Footer: the wall again, in manganese ---------- */
+.foot { margin-top: clamp(3rem, 7vw, 5rem); background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2288%22 height=%2288%22 viewBox=%220 0 88 88%22 fill=%22none%22 stroke=%22%23FFFDF8%22 stroke-opacity=%220.11%22 stroke-width=%221.5%22%3E%3Cpolygon points=%2274.0,44.0 65.2,52.8 65.2,65.2 52.8,65.2 44.0,74.0 35.2,65.2 22.8,65.2 22.8,52.8 14.0,44.0 22.8,35.2 22.8,22.8 35.2,22.8 44.0,14.0 52.8,22.8 65.2,22.8 65.2,35.2%22/%3E%3Cpolygon points=%22-10,0 0,-10 10,0 0,10%22/%3E%3Cpolygon points=%22-10,88 0,78 10,88 0,98%22/%3E%3Cpolygon points=%2278,0 88,-10 98,0 88,10%22/%3E%3Cpolygon points=%2278,88 88,78 98,88 88,98%22/%3E%3Cpath d=%22M74.0 44.0L88.0 44.0%22/%3E%3Cpath d=%22M14.0 44.0L0.0 44.0%22/%3E%3Cpath d=%22M44.0 74.0L44.0 88.0%22/%3E%3Cpath d=%22M44.0 14.0L44.0 0.0%22/%3E%3Cpath d=%22M65.2 65.2L83.0 83.0%22/%3E%3Cpath d=%22M22.8 22.8L5.0 5.0%22/%3E%3Cpath d=%22M65.2 22.8L83.0 5.0%22/%3E%3Cpath d=%22M22.8 65.2L5.0 83.0%22/%3E%3C/svg%3E") 0 0 / 88px 88px; color: var(--chalk); }
+.foot .wrap { padding-block: 2rem 3rem; }
+.foot h2 { margin-bottom: 0.25rem; font-size: 1.125rem; }
+.foot p { margin: 0; color: #fffdf8cc; overflow-wrap: anywhere; }
+.foot a { color: var(--chalk); }
+.frieze--foot { margin-top: clamp(3rem, 7vw, 5rem); }
+.frieze--foot + .foot { margin-top: 0; }
 </style>
 </head>
-
 <body>
 <a class="skip" href="#content">Skip to the content</a>
 
-<header class="top wrap">
-  <p>Exploratory Data Visualization</p>
-  <a href="https://github.com/Tahahaha7/Algeria_Search_Trends">View on GitHub</a>
-</header>
+<div class="band">
+  <header class="bar wrap">
+    <p class="bar__name">Exploratory Data Visualization</p>
+    <a class="button" href="https://github.com/Tahahaha7/Algeria_Search_Trends">View on GitHub</a>
+  </header>
+  <section class="hero wrap" id="introduction">
+    <figure class="hero__art">
+      <img src="https://www.google.com/logos/doodles/2015/algeria-national-day-2015-5633522815467520.2-hp2x.jpg"
+           alt="Google Doodle for Algeria National Day 2015"
+           onerror="this.closest('figure').remove()">
+      <figcaption>Google’s Doodle for Algeria National Day, 2015.</figcaption>
+    </figure>
+    <div class="hero__text">
+      <h1>Google Search Trends in Algeria</h1>
+      <p>Every year, Google posts <a href="https://trends.google.com/trends/yis/2019/US/">Year in Search</a>, a recap of many countries’ most searched topics. Unfortunately, the reports don’t cover Algeria, so I decided to make a series of exciting searches that might challenge our prejudgments and maybe even inspire us. The data is compiled by Google and is publicly available through <a href="https://trends.google.com/">Google Trends API</a>.</p>
+      <p>Every section below is drawn from the latest data, so the names change as Algeria’s interests do.</p>
+      <noscript><p>The numbers, charts and maps need JavaScript to load.</p></noscript>
+    </div>
+  </section>
+</div>
+<div class="frieze" aria-hidden="true"></div>
+
+<nav class="tabs wrap" aria-label="Sections">
+  <ul>
+      <li><a href="#automobile-manufacturers-web-search" style="--glaze: var(--cobalt)"><svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>Automobile Manufacturers</a></li>
+      <li><a href="#algerian-tv-channels-youtube" style="--glaze: var(--terracotta)"><svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>Algerian TV Channels</a></li>
+      <li><a href="#baklava-vs-zlabia-web-search" style="--glaze: var(--saffron)"><svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>Baklava vs. Zlabia</a></li>
+      <li><a href="#football-players-youtube" style="--glaze: var(--emerald)"><svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>Football Players</a></li>
+      <li><a href="#baccalauréat-vs-équipe-nationale" style="--glaze: var(--aubergine)"><svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>Baccalauréat vs. Équipe nationale</a></li>
+      <li><a href="#top-artists-youtube" style="--glaze: var(--turquoise)"><svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>Top Artists</a></li>
+  </ul>
+</nav>
 
 <main id="content" class="wrap">
 
-  <div class="hero">
-    <div class="search">
-      <div class="search__field">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-        <h1 id="title">Google Search Trends in Algeria</h1>
+  <section class="chapter" id="automobile-manufacturers-web-search" aria-labelledby="h-cars" style="--glaze: var(--cobalt)">
+    <div class="chapter__top">
+      <div class="chapter__head">
+        <svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>
+        <h2 id="h-cars">Automobile Manufacturers</h2>
+        <span class="badge badge--green">Web Search</span>
       </div>
-      <nav aria-label="Chapters">
-        <ul class="search__list">
-          <li style="--i:0"><a href="#automobile-manufacturers-web-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-            <span class="search__q">Automobile Manufacturers</span>
-            <span class="search__src search__src--web">Web Search</span></a></li>
-          <li style="--i:1"><a href="#algerian-tv-channels-youtube">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-            <span class="search__q">Algerian TV Channels</span>
-            <span class="search__src search__src--yt">YouTube</span></a></li>
-          <li style="--i:2"><a href="#baklava-vs-zlabia-web-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-            <span class="search__q">Baklava vs. Zlabia</span>
-            <span class="search__src search__src--web">Web Search</span></a></li>
-          <li style="--i:3"><a href="#football-players-youtube">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-            <span class="search__q">Football Players</span>
-            <span class="search__src search__src--yt">YouTube</span></a></li>
-          <li style="--i:4"><a href="#baccalauréat-vs-équipe-nationale">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-            <span class="search__q">Baccalauréat vs. Équipe nationale</span>
-            <span class="search__src search__src--web">Web Search</span></a></li>
-          <li style="--i:5"><a href="#soolking-vs-lalgérino-youtube">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-            <span class="search__q">Soolking vs. L’Algérino</span>
-            <span class="search__src search__src--yt">YouTube</span></a></li>
-        </ul>
-      </nav>
+      <p class="chapter__lead">The car brands Algeria searches for the most, where each one leads, and which ones are climbing.</p>
     </div>
-    <script>
-    /* Types the title into the search field once, then opens the suggestions. */
-    (function () {
-      var search = document.querySelector('.search');
-      var h1 = document.getElementById('title');
-      var text = h1.textContent.trim();
-      var caret = document.createElement('span');
-      caret.className = 'caret';
-      caret.setAttribute('aria-hidden', 'true');
+    <div class="live" data-section="cars"></div>
+  </section>
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        h1.appendChild(caret);
-        return;
-      }
-
-      var typed = document.createElement('span');
-      var rest = document.createElement('span');
-      typed.setAttribute('aria-hidden', 'true');
-      rest.setAttribute('aria-hidden', 'true');
-      rest.className = 'untyped';
-      rest.textContent = text;
-      h1.setAttribute('aria-label', text);
-      h1.textContent = '';
-      h1.appendChild(typed);
-      h1.appendChild(caret);
-      h1.appendChild(rest);
-      search.classList.add('is-typing');
-
-      var i = 0;
-      function tick() {
-        i += 1;
-        typed.textContent = text.slice(0, i);
-        rest.textContent = text.slice(i);
-        if (i < text.length) setTimeout(tick, 30 + Math.random() * 45);
-        else search.classList.remove('is-typing');
-      }
-      setTimeout(tick, 350);
-    })();
-    </script>
-  </div>
-
-  <section class="chapter" id="introduction" aria-labelledby="h-intro">
-    <div class="intro">
-      <div>
-        <div class="chapter__head"><h2 id="h-intro">Introduction</h2></div>
-        <div class="prose">
-          <p>Every year, Google posts <a href="https://trends.google.com/trends/yis/2019/US/">Year in Search</a>, a recap of many countries’ most searched topics. Unfortunately, the reports don’t cover Algeria, so I decided to make a series of exciting searches that might challenge our prejudgments and maybe even inspire us. The data is compiled by Google and is publicly available through <a href="https://trends.google.com/">Google Trends API</a>.</p>
-        </div>
-        <p class="note">The charts are live embeds from Google Trends and load as you scroll. If one stays blank, your browser is probably blocking Google’s embed. The link under each chart opens the same view on Google Trends.</p>
-        <noscript><p class="note">The charts need JavaScript to load.</p></noscript>
+  <section class="chapter" id="algerian-tv-channels-youtube" aria-labelledby="h-tv" style="--glaze: var(--terracotta)">
+    <div class="chapter__top">
+      <div class="chapter__head">
+        <svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>
+        <h2 id="h-tv">Algerian TV Channels</h2>
+        <span class="badge badge--red">YouTube</span>
       </div>
-      <figure class="doodle">
-        <img src="https://www.google.com/logos/doodles/2015/algeria-national-day-2015-5633522815467520.2-hp2x.jpg"
-             alt="Google Doodle for Algeria National Day 2015"
-             onerror="this.closest('figure').remove()">
-        <figcaption>Google’s Doodle for Algeria National Day, 2015.</figcaption>
-      </figure>
+      <p class="chapter__lead">Algeria’s media outlets witnessed a massive growth in the past decade. The annual spikes are due to the increase of viewership during Ramadhan’s holy month, since TV networks invest heavily in new programs and shows. Below are the channels searched the most on YouTube, and the one each province prefers.</p>
     </div>
+    <div class="live" data-section="tv"></div>
   </section>
 
-  <section class="chapter" id="automobile-manufacturers-web-search" aria-labelledby="h-cars">
-    <div class="chapter__head">
-      <h2 id="h-cars">Automobile Manufacturers</h2>
-      <span class="chip chip--web">Web Search</span>
+  <section class="chapter" id="baklava-vs-zlabia-web-search" aria-labelledby="h-sweets" style="--glaze: var(--saffron)">
+    <div class="chapter__top">
+      <div class="chapter__head">
+        <svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>
+        <h2 id="h-sweets">Baklava vs. Zlabia</h2>
+        <span class="badge badge--green">Web Search</span>
+      </div>
+      <p class="chapter__lead">Zlabia (also known as Jalebi) and Baklava are delicacies that Algerians enjoy during Ramadhan’s holy month and Aid, and the search for recipes follows the calendar every year. The chart keeps the two side by side, joined by the other sweets Algeria searches for the most.</p>
     </div>
-    <div class="prose">
-      <p>The map highlights almost a perfect split between three regions of the country:</p>
-      <ul>
-        <li><strong>North East:</strong> the majority of provinces had <strong>Peugeot</strong> as the top searched car brand</li>
-        <li><strong>North West:</strong> the majority of provinces had <strong>Renault</strong> as the top searched car brand</li>
-        <li><strong>South:</strong> the majority of regions had <strong>Toyota</strong> as the top searched car brand</li>
-      </ul>
-      <p>I’m not sure about the divide between Peugeot and Renault in the North. Nevertheless, I suspect that the harsh environment in the South and maybe even the lack of reliable infrastructure led the Southern people to rely on Toyota.</p>
-    </div>
-    <figure class="chart" data-type="GEO_MAP" data-time="2015-07-12 2020-07-11" data-property=""
-            data-keywords="/m/0h5wr7c|/m/07ywl|/m/0h5y1j0|/m/05b4c|/m/0f4v1">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="sweets"></div>
   </section>
 
-  <section class="chapter" id="algerian-tv-channels-youtube" aria-labelledby="h-tv">
-    <div class="chapter__head">
-      <h2 id="h-tv">Algerian TV Channels</h2>
-      <span class="chip chip--yt">YouTube</span>
+  <section class="chapter" id="football-players-youtube" aria-labelledby="h-football" style="--glaze: var(--emerald)">
+    <div class="chapter__top">
+      <div class="chapter__head">
+        <svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>
+        <h2 id="h-football">Football Players</h2>
+        <span class="badge badge--red">YouTube</span>
+      </div>
+      <p class="chapter__lead">I remember endless disputes about the most famous football players, and I suspect that it might be the most polarizing topic among young people in Algeria. Here are the players Algeria searches for the most on YouTube, local stars and global names alike, and the ones on the rise.</p>
     </div>
-    <div class="prose">
-      <p>Algeria’s media outlets witnessed a massive growth in the past decade, and two of the prominent channels are Ennahar and Echorouk. In the past five years, Ennahar TV had a clear edge over Echorouk illustrated by the graph below. The annual spikes that appear around the beginning of the summer are due to the increase of viewership during Ramadhan’s holy month since both TV networks invest heavily in new programs and shows.</p>
-    </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2015-07-12 2020-07-11" data-property=""
-            data-keywords="/g/12mb3nyc_|/g/11cft_9wd">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
-    <div class="prose">
-      <p>Samira TV is also popular in Algeria’s YouTube search; I also added BeIN Sports, given football’s popularity. Below is a geographical map representing the percentages that each province when it comes to searching TV channels videos on YouTube</p>
-    </div>
-    <figure class="chart" data-type="GEO_MAP" data-time="2017-06-11 2020-07-11" data-property="youtube"
-            data-keywords="/g/12mb3nyc_|/g/11cft_9wd|/g/12nvpdy6s|/m/0jkvk2z">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="football"></div>
   </section>
 
-  <section class="chapter" id="baklava-vs-zlabia-web-search" aria-labelledby="h-sweets">
-    <div class="chapter__head">
-      <h2 id="h-sweets">Baklava vs. Zlabia</h2>
-      <span class="chip chip--web">Web Search</span>
+  <section class="chapter" id="baccalauréat-vs-équipe-nationale" aria-labelledby="h-bac" style="--glaze: var(--aubergine)">
+    <div class="chapter__top">
+      <div class="chapter__head">
+        <svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>
+        <h2 id="h-bac">Baccalauréat vs. Équipe nationale</h2>
+        <span class="badge badge--green">Web Search</span>
+      </div>
+      <p class="chapter__lead">The stress of finding out about the Baccalaureate results breaks the internet in Algeria; the spikes are very noticeable every beginning of summer. The chart sets them against searches for the national football team.</p>
     </div>
-    <div class="prose">
-      <p>My favorite visualization not only because it concerns food, but because this pattern appears to be a nationwide phenomenon. Zlabia (Also known as Jalebi) is a delicacy that Algerians enjoy during Ramadhan’s holy month. You can notice that the search for recipes starts at the beginning of the summer. Exactly after four weeks (days before Aid celebration), Baklava dominates the search to be three times are Zlabia. I was excited to see that this pattern appeared everywhere in Algeria, Zlabia comes first then Baklava takes over by the end of the month.</p>
-    </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2015-07-12 2020-07-11" data-property=""
-            data-keywords="/m/0g07j|/m/04nyjg">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="bac"></div>
   </section>
 
-  <section class="chapter" id="football-players-youtube" aria-labelledby="h-football">
-    <div class="chapter__head">
-      <h2 id="h-football">Football Players</h2>
-      <span class="chip chip--yt">YouTube</span>
+  <section class="chapter" id="top-artists-youtube" aria-labelledby="h-music" style="--glaze: var(--turquoise)">
+    <div class="chapter__top">
+      <div class="chapter__head">
+        <svg class="star" viewBox="-12 -12 24 24" aria-hidden="true"><polygon points="11.00,0.00 7.78,3.22 7.78,7.78 3.22,7.78 0.00,11.00 -3.22,7.78 -7.78,7.78 -7.78,3.22 -11.00,0.00 -7.78,-3.22 -7.78,-7.78 -3.22,-7.78 -0.00,-11.00 3.22,-7.78 7.78,-7.78 7.78,-3.22"/></svg>
+        <h2 id="h-music">Top Artists</h2>
+        <span class="badge badge--red">YouTube</span>
+      </div>
+      <p class="chapter__lead">Algeria’s music scene by the numbers: the artists searched the most on YouTube, and the ones rising fastest.</p>
     </div>
-    <div class="prose">
-      <p>I remember endless disputes about the two most famous football players, and I suspect that it might be the most polarizing topic among young people in Algeria. The data has spoken based on YouTube searches for the past <strong>10 years</strong>, it looks like CR7 was always the most viewed footballer on the platform.</p>
-    </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2010-06-11 2020-07-11" data-property="youtube"
-            data-keywords="/m/06qjgc|/m/02xt6q">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
-    <div class="prose">
-      <p>Riyad Mahrez stole the show after the phenomenal championship win with Leicester City back in the 2015/2016 Premier League season. For the past <strong>5 years</strong>, The vast majority of Algeria’s provinces have streamed more videos of Mahrez than of Messi or Cristiano (We do really love when a local star shines).</p>
-    </div>
-    <figure class="chart" data-type="GEO_MAP" data-time="2015-07-12 2020-07-11" data-property="youtube"
-            data-keywords="/m/06qjgc|/m/02xt6q|/m/0_1k32v">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
-  </section>
-
-  <section class="chapter" id="baccalauréat-vs-équipe-nationale" aria-labelledby="h-bac">
-    <div class="chapter__head">
-      <h2 id="h-bac">Baccalauréat vs. Équipe nationale</h2>
-      <span class="chip chip--web">Web Search</span>
-    </div>
-    <div class="prose">
-      <p>The stress of finding out about the Baccalaureate results breaks the internet in Algeria; the spikes are very noticeable every beginning of summer. However, the announcement of Baccalaureat results synchronized with Algeria’s national football team’s crowning as the champions of Africa. It was interesting to witness the overlap of the two events based on people’s search topics.</p>
-    </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2017-01-01 2020-07-11" data-property=""
-            data-keywords="/m/01tc8y|/m/03_qj1">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
-  </section>
-
-  <section class="chapter" id="soolking-vs-lalgérino-youtube" aria-labelledby="h-music">
-    <div class="chapter__head">
-      <h2 id="h-music">Soolking vs. L’Algérino</h2>
-      <span class="chip chip--yt">YouTube</span>
-    </div>
-    <div class="prose">
-      <p>Finally, I came across Algeria’s music scene to pick the most streamed artists in the last <strong>5 years</strong>. It seems that L’Algeriano was taken over by Soolking in a span of two years, making him the most searched artist on YouTube.</p>
-    </div>
-    <figure class="chart" data-type="TIMESERIES" data-time="2015-07-12 2020-07-11" data-property="youtube"
-            data-keywords="/m/04gvf3y|Soolking">
-      <div class="chart__frame"></div>
-      <figcaption><span class="chart__text"></span><a class="chart__link" target="_blank" rel="noopener">Open in Google Trends</a></figcaption>
-    </figure>
+    <div class="live" data-section="music"></div>
   </section>
 
 </main>
 
-<footer class="foot wrap" id="contact--feedback">
-  <h2>Contact &amp; Feedback</h2>
-  <p>Visit: <a href="https://github.com/Tahahaha7">https://github.com/Tahahaha7</a></p>
+<div class="frieze frieze--foot" aria-hidden="true"></div>
+<footer class="foot" id="contact--feedback">
+  <div class="wrap">
+    <h2>Contact &amp; Feedback</h2>
+    <p>Visit: <a href="https://github.com/Tahahaha7">https://github.com/Tahahaha7</a></p>
+  </div>
 </footer>
-
 <script>
-/* Google Trends charts.
-   Each <figure class="chart"> describes one chart in its data- attributes:
-     data-type      TIMESERIES (line chart) or GEO_MAP (map by province)
-     data-time      "YYYY-MM-DD YYYY-MM-DD", or a rolling window such as "today 5-y"
-     data-property  "" for web search, "youtube" for YouTube search
-     data-keywords  Google Trends topic ids or plain terms, separated by |
-   To change or add a chart, edit those attributes. Nothing below needs touching. */
-(function () {
-  var LOADER  = 'https://ssl.gstatic.com/trends_nrtr/4116_RC01/embed_loader.js';
-  var EMBED   = 'https://trends.google.com:443/trends/embed/';
-  var EXPLORE = 'https://trends.google.com/trends/explore?';
-  var GEO     = 'DZ';
+/* Live data. Every number on this page comes from data/trends.json, which update.py
+   rebuilds from Google Trends. Each script block below adds one card to every section. */
+window.TrendsPage = (function () {
+  var parts = [];     // functions (section, box, extras) that each add one piece to a section
 
-  function read(fig) {
-    var d = fig.dataset;
-    return {
-      type: d.type,
-      time: d.time,
-      property: d.property || '',
-      keywords: d.keywords.split('|')
-    };
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
   }
-
-  function request(c) {
-    return {
-      comparisonItem: c.keywords.map(function (k) {
-        return { keyword: k, geo: GEO, time: c.time };
-      }),
-      category: 0,
-      property: c.property
-    };
+  function colour(i) { return 'var(--s' + (i + 1) + ')'; }
+  function card(box, kind, title, hint) {
+    var node = el('div', 'card card--' + kind);
+    node.appendChild(el('h3', '', title));
+    if (hint) node.appendChild(el('p', 'card__hint', hint));
+    box.appendChild(node);
+    return node;
   }
-
-  function exploreQuery(c) {
-    return 'date=' + encodeURIComponent(c.time) +
-           '&geo=' + GEO +
-           (c.property ? '&gprop=' + encodeURIComponent(c.property) : '') +
-           '&q=' + c.keywords.map(encodeURIComponent).join(',');
-  }
-
-  function monthYear(iso) {
+  function day(iso) {
     return new Date(iso + 'T00:00:00Z')
-      .toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }
+  function boxes() { return Array.prototype.slice.call(document.querySelectorAll('.live[data-section]')); }
+  function json(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
 
-  function caption(c) {
-    var what = c.type === 'GEO_MAP' ? 'Search interest by province' : 'Search interest over time';
-    var where = c.property === 'youtube' ? 'YouTube search' : 'Web search';
-    var range = /^(\d{4}-\d{2}-\d{2}) (\d{4}-\d{2}-\d{2})$/.exec(c.time);
-    var when = range ? ', ' + monthYear(range[1]) + ' to ' + monthYear(range[2]) : '';
-    return what + '. ' + where + when + '.';
-  }
-
-  var figures = Array.prototype.slice.call(document.querySelectorAll('.chart'));
-
-  figures.forEach(function (fig) {
-    var c = read(fig);
-    fig.querySelector('.chart__text').textContent = caption(c);
-    fig.querySelector('.chart__link').href = EXPLORE + exploreQuery(c);
-  });
-
-  /* Load Google's embed loader once. If it cannot be loaded, the charts are
-     embedded as plain iframes pointing at the same Google Trends view. */
-  var loader = new Promise(function (resolve) {
-    var s = document.createElement('script');
-    s.src = LOADER;
-    s.async = true;
-    s.onload = function () {
-      resolve(!!(window.trends && window.trends.embed && window.trends.embed.renderExploreWidgetTo));
-    };
-    s.onerror = function () { resolve(false); };
-    setTimeout(function () { resolve(false); }, 6000);
-    document.head.appendChild(s);
-  });
-
-  function plainIframe(frame, c) {
-    var iframe = document.createElement('iframe');
-    iframe.src = EMBED + 'explore/' + c.type +
-      '?req=' + encodeURIComponent(JSON.stringify(request(c))) +
-      '&tz=' + new Date().getTimezoneOffset() +
-      '&eq=' + encodeURIComponent(exploreQuery(c));
-    frame.appendChild(iframe);
-  }
-
-  function draw(fig, useLoader) {
-    var c = read(fig);
-    var frame = fig.querySelector('.chart__frame');
-    if (useLoader) {
-      try {
-        window.trends.embed.renderExploreWidgetTo(frame, c.type, request(c), {
-          exploreQuery: exploreQuery(c),
-          guestPath: EMBED
-        });
-      } catch (err) {
-        frame.textContent = '';
-        plainIframe(frame, c);
+  function draw(data, extras) {
+    boxes().forEach(function (box) {
+      var section = data.sections && data.sections[box.dataset.section];
+      box.textContent = '';
+      if (!section) {
+        box.appendChild(el('p', 'live__empty', 'No data for this section yet.'));
+        return;
       }
-    } else {
-      plainIframe(frame, c);
-    }
-    var iframe = frame.querySelector('iframe');
-    if (iframe) iframe.title = caption(c);
+      parts.forEach(function (part) { part(section, box, extras); });
+      box.appendChild(el('p', 'stamp', 'Updated ' + day(section.updated) +
+        '. Source: Google Trends, ' + section.source.replace('Web', 'web') + ' in Algeria.'));
+    });
+  }
+  function fail() {
+    boxes().forEach(function (box) {
+      box.textContent = '';
+      box.appendChild(el('p', 'live__empty', 'The data could not be loaded. Try reloading the page.'));
+    });
+  }
+  function start() {
+    var outlines = json('data/map.json').catch(function () { return null; });   // the page still works without the map
+    Promise.all([json('data/trends.json'), outlines])
+      .then(function (got) { draw(got[0], { map: got[1] }); })
+      .catch(fail);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  return { parts: parts, el: el, colour: colour, card: card };
+})();
+
+/* Ranking: the most searched names. Its colours are the key to the map and the chart. */
+TrendsPage.parts.push(function (section, box) {
+  var T = TrendsPage;
+  var card = T.card(box, 'rank', 'Most searched', 'Search interest over the past 12 months. The most searched is 100.');
+  var list = T.el('ol', 'rank');
+  section.top.forEach(function (item, i) {
+    var row = T.el('li'), name = T.el('span', 'rank__name'), bar = T.el('span', 'rank__bar');
+    row.style.setProperty('--c', T.colour(i));
+    row.style.setProperty('--w', item.share + '%');
+    name.appendChild(T.el('span', 'key'));
+    name.appendChild(T.el('span', '', item.name));
+    bar.appendChild(T.el('i'));
+    row.appendChild(name);
+    row.appendChild(T.el('span', 'rank__value', String(item.share)));
+    row.appendChild(bar);
+    list.appendChild(row);
+  });
+  card.appendChild(list);
+});
+</script>
+<script>
+/* Timeline: weekly search interest for the same names over five years. */
+TrendsPage.parts.push(function (section, box) {
+  var T = TrendsPage, weeks = section.timeline.weeks, series = section.timeline.series;
+  if (weeks.length < 2) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, cls, attrs) {
+    var node = document.createElementNS(NS, tag);
+    if (cls) node.setAttribute('class', cls);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    return node;
+  }
+  function weekOf(i) {
+    return new Date(weeks[i] * 1000)
+      .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   }
 
-  /* Charts load as they approach the viewport, rather than all at once. */
-  loader.then(function (useLoader) {
-    if (!('IntersectionObserver' in window)) {
-      figures.forEach(function (fig) { draw(fig, useLoader); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        io.unobserve(entry.target);
-        draw(entry.target, useLoader);
+  var card = T.card(box, 'plot', 'Five years, week by week', '');
+  var wrap = T.el('div', 'plot'), holder = T.el('div'), read = T.el('p', 'read');
+  var idle = 'Point at the chart to read a week.';
+  read.textContent = idle;
+  wrap.appendChild(holder);
+  wrap.appendChild(read);
+  card.appendChild(wrap);
+
+  function show(i) {
+    read.textContent = '';
+    read.appendChild(T.el('b', '', 'Week of ' + weekOf(i)));
+    series.forEach(function (values, k) {
+      var item = T.el('span');
+      item.style.setProperty('--c', T.colour(k));
+      item.appendChild(T.el('span', 'key'));
+      item.appendChild(document.createTextNode(section.top[k].name + ' ' + values[i]));
+      read.appendChild(item);
+    });
+  }
+
+  var drawnWidth = 0;
+  function render() {
+    var W = Math.max(280, Math.round(holder.clientWidth));
+    if (W === drawnWidth) return;
+    drawnWidth = W;
+    var H = W < 520 ? 230 : 320, m = { l: 30, r: 10, t: 10, b: 24 };
+    var last = weeks.length - 1;
+    function x(i) { return m.l + (W - m.l - m.r) * i / last; }
+    function y(v) { return m.t + (H - m.t - m.b) * (1 - v / 100); }
+
+    var svg = svgEl('svg', '', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img',
+      'aria-label': 'Line chart of weekly search interest over five years for ' +
+        section.top.map(function (t) { return t.name; }).join(', ') + '.' });
+
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      svg.appendChild(svgEl('line', 'plot__grid', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }));
+      var tick = svgEl('text', 'plot__tick', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' });
+      tick.textContent = v;
+      svg.appendChild(tick);
+    });
+    var year = null;
+    weeks.forEach(function (w, i) {
+      var yr = new Date(w * 1000).getUTCFullYear();
+      if (year !== null && yr !== year && x(i) < W - 28) {
+        var tick = svgEl('text', 'plot__tick', { x: x(i), y: H - 6, 'text-anchor': 'middle' });
+        tick.textContent = yr;
+        svg.appendChild(tick);
+      }
+      year = yr;
+    });
+    series.forEach(function (values, k) {
+      var d = values.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join('');
+      var line = svgEl('path', 'plot__line', { d: d });
+      line.style.setProperty('--c', T.colour(k));
+      svg.appendChild(line);
+    });
+
+    var guide = svgEl('line', 'plot__guide', { y1: m.t, y2: H - m.b, visibility: 'hidden' });
+    svg.appendChild(guide);
+    var dots = series.map(function (values, k) {
+      var dot = svgEl('circle', 'plot__dot', { r: 3.5, visibility: 'hidden' });
+      dot.style.setProperty('--c', T.colour(k));
+      svg.appendChild(dot);
+      return dot;
+    });
+    function point(event) {
+      var box = svg.getBoundingClientRect();
+      var px = (event.clientX - box.left) * W / box.width;
+      var i = Math.max(0, Math.min(last, Math.round((px - m.l) / (W - m.l - m.r) * last)));
+      guide.setAttribute('x1', x(i)); guide.setAttribute('x2', x(i)); guide.setAttribute('visibility', 'visible');
+      dots.forEach(function (dot, k) {
+        dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(series[k][i])); dot.setAttribute('visibility', 'visible');
       });
-    }, { rootMargin: '500px 0px' });
-    figures.forEach(function (fig) { io.observe(fig); });
+      show(i);
+    }
+    function leave() {
+      guide.setAttribute('visibility', 'hidden');
+      dots.forEach(function (dot) { dot.setAttribute('visibility', 'hidden'); });
+      read.textContent = idle;
+    }
+    svg.addEventListener('pointermove', point);
+    svg.addEventListener('pointerdown', point);
+    svg.addEventListener('pointerleave', leave);
+
+    holder.textContent = '';
+    holder.appendChild(svg);
+  }
+  render();
+  if ('ResizeObserver' in window) new ResizeObserver(render).observe(holder);
+  else window.addEventListener('resize', render);
+});
+</script>
+<script>
+/* Rising: the names gaining the most, and Google's own rising searches on the subject. */
+TrendsPage.parts.push(function (section, box) {
+  var T = TrendsPage, climbing = section.rising || [], searches = section.breakout || [];
+  if (!climbing.length && !searches.length) return;
+  var card = T.card(box, 'rise', 'On the rise', ''), wrap = T.el('div', 'rise');
+  function column(title, hint, items) {
+    if (!items.length) return;
+    var col = T.el('div'), list = T.el('ul');
+    col.appendChild(T.el('p', 'card__hint', title + ' ' + hint));
+    items.forEach(function (item) {
+      var row = T.el('li'), what = T.el('span', '', item.text);
+      what.setAttribute('dir', 'auto');
+      if (item.note) {
+        what.appendChild(document.createTextNode(' '));
+        what.appendChild(T.el('small', '', '(' + item.note + ')'));
+      }
+      row.appendChild(what);
+      row.appendChild(T.el('span', '', item.change));
+      list.appendChild(row);
+    });
+    col.appendChild(list);
+    wrap.appendChild(col);
+  }
+  column('Climbing names:', 'last 3 months against the 3 before.', climbing.map(function (r) {
+    return { text: r.name, change: '+' + Math.round(100 * r.growth) + '%' };
+  }));
+  column('Rising searches on Google:', 'what people are typing, past 12 months.', searches.map(function (s) {
+    var same = s.name && s.name.toLowerCase() === s.query.toLowerCase();
+    return { text: s.query, note: s.name && !same ? s.name : '', change: s.change };
+  }));
+  card.appendChild(wrap);
+});
+</script>
+<script>
+/* Map: each province coloured by the name it searches for the most. */
+TrendsPage.parts.push(function (section, box, extras) {
+  var rows = section.provinces, outlines = extras && extras.map;
+  if (!rows || !rows.length) return;
+  var T = TrendsPage, NS = 'http://www.w3.org/2000/svg';
+  var leader = {}, byCode = {}, counts = section.top.map(function () { return 0; });
+  rows.forEach(function (row) {
+    var best = Math.max.apply(null, row.values);
+    byCode[row.code] = row;
+    leader[row.code] = best > 0 ? row.values.indexOf(best) : -1;
+    if (best > 0) counts[leader[row.code]] += 1;
   });
-})();
+
+  var card = T.card(box, 'map', 'Where each one leads', 'The most searched of these in each province, past 12 months.');
+  var wrap = T.el('div', 'map'), key = T.el('ul', 'map__key'), read = T.el('p', 'read');
+  var idle = outlines ? 'Point at a province to read its numbers.' : '';
+  box.classList.add('live--map');
+  section.top.forEach(function (item, i) {
+    var row = T.el('li');
+    row.style.setProperty('--c', T.colour(i));
+    row.appendChild(T.el('span', 'key'));
+    row.appendChild(T.el('b', '', item.name));
+    row.appendChild(T.el('small', '', counts[i] + (counts[i] === 1 ? ' province' : ' provinces')));
+    key.appendChild(row);
+  });
+
+  function show(code) {
+    var row = byCode[code];
+    read.textContent = '';
+    if (!row) return;
+    read.appendChild(T.el('b', '', row.name));
+    section.top.forEach(function (item, i) {
+      var part = T.el('span');
+      part.style.setProperty('--c', T.colour(i));
+      part.appendChild(T.el('span', 'key'));
+      part.appendChild(document.createTextNode(item.name + ' ' + row.values[i] + '%'));
+      read.appendChild(part);
+    });
+  }
+
+  if (outlines) {
+    var svg = document.createElementNS(NS, 'svg'), on = null;
+    svg.setAttribute('viewBox', '0 0 ' + outlines.width + ' ' + outlines.height);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Map of Algeria’s provinces, each coloured by its most searched name. ' +
+      section.top.map(function (item, i) { return item.name + ': ' + counts[i]; }).join(', ') + '.');
+    outlines.provinces.forEach(function (area) {
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', area.d);
+      path.setAttribute('class', 'map__area');
+      path.setAttribute('fill-rule', 'evenodd');
+      if (leader[area.code] >= 0) path.style.setProperty('--c', T.colour(leader[area.code]));
+      function pick() {
+        if (on) on.classList.remove('is-on');
+        on = path;
+        path.classList.add('is-on');
+        show(area.code);
+      }
+      path.addEventListener('pointerenter', pick);
+      path.addEventListener('pointerdown', pick);
+      svg.appendChild(path);
+    });
+    svg.addEventListener('pointerleave', function () {
+      if (on) on.classList.remove('is-on');
+      on = null;
+      read.textContent = idle;
+    });
+    wrap.appendChild(svg);
+  }
+  wrap.appendChild(key);
+  card.appendChild(wrap);
+  read.textContent = idle;
+  card.appendChild(read);
+  if (outlines && outlines.credit) card.appendChild(T.el('p', 'map__credit', outlines.credit + '.'));
+});
 </script>
 </body>
 </html>
