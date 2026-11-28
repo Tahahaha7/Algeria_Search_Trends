@@ -650,12 +650,6 @@
     "kind": "Algerian singer and songwriter"
    },
    {
-    "seed": "DJ Snake",
-    "name": "Major Lazer",
-    "keyword": "/m/05zn5hk",
-    "kind": "Musical group"
-   },
-   {
     "seed": "Rim'K",
     "name": "Rim'K",
     "keyword": "/m/01wdrrj",
@@ -666,6 +660,12 @@
     "name": "Lounès Matoub",
     "keyword": "/m/01vhgkk",
     "kind": "Algerian singer and poet"
+   },
+   {
+    "seed": "Idir",
+    "name": "Hatsune Miku",
+    "keyword": "/g/120zzxxj",
+    "kind": "Musical artist"
    },
    {
     "seed": "Warda Al-Jazairia",
@@ -698,20 +698,30 @@
     "discovered": "2026-11-23"
    },
    {
+    "name": "Michael Jackson",
+    "keyword": "/m/09889g",
+    "kind": "American singer-songwriter and dancer",
+    "discovered": "2026-11-28"
+   },
+   {
+    "name": "Spell Songs",
+    "keyword": "/g/11s0hccr1f",
+    "kind": "Musical group",
+    "discovered": "2026-11-28"
+   },
+   {
+    "name": "Cheb Zaki",
+    "keyword": "/g/11b7_vv0r1",
+    "kind": "Musical artist",
+    "discovered": "2026-11-28"
+   },
+   {
     "seed": "TIF",
     "name": "TIF",
     "keyword": null,
     "kind": "not found",
-    "checked": "2026-11-23",
-    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|None"
-   },
-   {
-    "seed": "Idir",
-    "name": "Idir",
-    "keyword": null,
-    "kind": "not found",
-    "checked": "2026-11-23",
-    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|None"
+    "checked": "2026-11-28",
+    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|TIF rapper"
    }
   ],
   "checked": {
@@ -734,7 +744,26 @@
     "name": "Lulu",
     "keyword": "/m/016jcm",
     "kind": "Singer"
-   }
+   },
+   "رومي": null,
+   "michael jackson": {
+    "name": "Michael Jackson",
+    "keyword": "/m/09889g",
+    "kind": "American singer-songwriter and dancer"
+   },
+   "songs": {
+    "name": "Spell Songs",
+    "keyword": "/g/11s0hccr1f",
+    "kind": "Musical group"
+   },
+   "cheb zaki": {
+    "name": "Cheb Zaki",
+    "keyword": "/g/11b7_vv0r1",
+    "kind": "Musical artist"
+   },
+   "بلال صغير": null,
+   "عشت وشفت": null,
+   "اخوتي": null
   }
  }
 }
