@@ -67,14 +67,6 @@ The seed lists are at the top of `update.py`, one per section. Add or remove nam
 - `"aliases"` gives a second spelling to try when the plain name is not found.
 - `"keep"` lists names that always stay on the chart, whatever their rank.
 
-## Run it locally
-
-```bash
-python3 -m http.server 8000
-open http://localhost:8000/
-```
-
-The page loads its data with `fetch`, so it needs to be served like this rather than opened as a file.
 
 ## Limits worth knowing
 
