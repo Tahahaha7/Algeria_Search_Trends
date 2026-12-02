@@ -181,7 +181,12 @@
    },
    "proton": null,
    "dortmund – leverkusen": null,
-   "شش": null
+   "شش": null,
+   "أوبل": {
+    "name": "Opel",
+    "keyword": "/m/05kzl",
+    "kind": "Automobile manufacturer"
+   }
   }
  },
  "tv": {
@@ -387,7 +392,8 @@
    "best vegan cookbooks": null,
    "with": null,
    "sardine": null,
-   "خضار": null
+   "خضار": null,
+   "sushi": null
   }
  },
  "football": {
@@ -668,6 +674,14 @@
     "kind": "Musical artist"
    },
    {
+    "seed": "TIF",
+    "name": "TIF",
+    "keyword": null,
+    "kind": "not found",
+    "checked": "2026-11-28",
+    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|TIF rapper"
+   },
+   {
     "seed": "Raja Meziane",
     "name": "Raja Meziane",
     "keyword": "/g/11h6087ldc",
@@ -738,14 +752,6 @@
     "keyword": "/g/11b7_vv0r1",
     "kind": "Musical artist",
     "discovered": "2026-11-28"
-   },
-   {
-    "seed": "TIF",
-    "name": "TIF",
-    "keyword": null,
-    "kind": "not found",
-    "checked": "2026-11-28",
-    "rule": "singer|rapper|musician|\\bartist\\b|\\bband\\b|songwriter|composer|\\bdj\\b|disc jockey|vocalist|musical (group|duo)|TIF rapper"
    }
   ],
   "checked": {
